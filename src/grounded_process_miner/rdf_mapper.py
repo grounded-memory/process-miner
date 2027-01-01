@@ -135,6 +135,9 @@ def map_mining_report_to_rdf(
             (engram, MINER.candidateKind, Literal(candidate.kind)),
         ):
             graph.add(triple)
+        if candidate.support_kind is not None:
+            graph.add((engram, MINER.supportKind, Literal(candidate.support_kind)))
+            graph.add((engram, MINER.qualityVerified, Literal(False)))
         for index, event_id in enumerate(candidate.evidence_event_ids, start=1):
             raw_event, summary = raw_events[event_id]
             exact = candidate.evidence_quotes[event_id]

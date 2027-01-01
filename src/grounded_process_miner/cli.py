@@ -10,6 +10,7 @@ from pathlib import Path
 from rdflib import Namespace
 from rdflib.exceptions import ParserError
 
+from .cause_classifier import apply_step_targeted_adjustments
 from .feedback import apply_feedback_batch, load_feedback_json
 from .gate_loop import apply_gates, load_turtle
 from .miner import mine_ocel_log
@@ -126,6 +127,34 @@ def _apply_gates_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def _classify_mismatches_command(args: argparse.Namespace) -> int:
+    memory = [_local_input(path) for path in args.memory]
+    source = _local_input(args.mismatches)
+    if not args.dry_run and args.out is None:
+        raise ValueError("--out is required unless --dry-run is set")
+    if args.report is not None and args.out is not None and _same_path(args.report, args.out):
+        raise ValueError("--report and --out must be different files")
+    destinations = (args.report, None if args.dry_run else args.out)
+    if any(_same_path(dest, path) for dest in destinations if dest is not None for path in (*memory, source)):
+        raise ValueError("Outputs must not overwrite input files")
+    records = json.loads(source.read_text(encoding="utf-8"))
+    if not isinstance(records, list):
+        raise ValueError("Expected a JSON list of mismatch objects")
+    _, fields, paths = sanitize_record({"mismatches": records})
+    if fields or paths:
+        raise ValueError("Mismatch records contain forbidden fields or blocked paths")
+    options = {"delta": args.delta} if args.delta is not None else {}
+    graph, report = apply_step_targeted_adjustments(load_turtle(memory), records, timestamp=args.timestamp, **options)
+    _json_output(dict(report, dry_run=args.dry_run), args.report)
+    if not report["conforms"]:
+        print("Mismatch validation failed; RDF was not written.", file=sys.stderr)
+        return 1
+    if not args.dry_run:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        graph.serialize(destination=str(args.out), format="turtle")
+    return 0
+
+
 def _audit(paths: list[Path], out: Path | None) -> int:
     reports = []
     for path in paths:
@@ -184,6 +213,14 @@ def main(argv: list[str] | None = None) -> int:
     gates.add_argument("--apply", action="store_true", help="Write validated Turtle (default: dry-run)")
     gates.add_argument("--report", type=Path, help="Write the JSON report here instead of stdout")
     gates.add_argument("--timestamp", help="Override the record activity time with an ISO date-time")
+    classify = commands.add_parser("classify-mismatches", help="Classify reviewed blind-solve mismatches")
+    classify.add_argument("--memory", action="append", type=Path, required=True)
+    classify.add_argument("--mismatches", type=Path, required=True, help="JSON list of mismatch objects")
+    classify.add_argument("--dry-run", action="store_true", help="Preview without writing Turtle")
+    classify.add_argument("--out", type=Path, help="Write validated Turtle here unless dry-running")
+    classify.add_argument("--report", type=Path, help="Write the JSON report here instead of stdout")
+    classify.add_argument("--timestamp", help="ISO date-time for the audit; defaults to now (UTC)")
+    classify.add_argument("--delta", help="Nonnegative strength penalty (default: 0.10)")
 
     args = parser.parse_args(argv)
     try:
@@ -193,6 +230,8 @@ def main(argv: list[str] | None = None) -> int:
             return _verify(args.ttl_files)
         if args.command == "apply-gates":
             return _apply_gates_command(args)
+        if args.command == "classify-mismatches":
+            return _classify_mismatches_command(args)
         if args.command == "audit-privacy":
             return _audit(args.ocel_json_files, args.out)
         return _run_samples(args.out_dir)

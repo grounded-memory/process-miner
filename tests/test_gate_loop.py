@@ -10,7 +10,9 @@ from rdflib.compare import isomorphic
 from rdflib.namespace import RDF
 
 from grounded_process_miner.gate_loop import EVAL, apply_gates
-from grounded_process_miner.rdf_mapper import ENG, PROV, _datetime_literal
+from grounded_process_miner.miner import mine_ocel_log
+from grounded_process_miner.ocel import load_ocel_json
+from grounded_process_miner.rdf_mapper import ENG, MINER, PROV, _datetime_literal, map_mining_report_to_rdf
 
 ROOT = Path(__file__).resolve().parents[1]
 MEMORIES = [ROOT / 'examples/rdf' / f'{name}.ttl' for name in ('book-pipeline', 'question-review')]
@@ -89,6 +91,77 @@ def test_promote_candidate_keeps_existing_promotion_links(memory, active):
     assert graph.value(active, ENG.strength) == memory.value(active, ENG.strength)
     assert set(graph.objects(active, ENG.promotedBy)) == prior | {NS.gate}
     assert graph.value(NS['gate/loop/version'], ENG.status) == ENG.candidate
+
+
+@pytest.fixture
+def frequent():
+    log = load_ocel_json(ROOT / 'examples/logs/question-review-synthetic.ocel.json')
+    report = mine_ocel_log(log)
+    graph, _, engrams = map_mining_report_to_rdf(log, report)
+    return graph, report, engrams
+
+
+def test_mined_procedures_label_frequency_without_asserting_quality(frequent):
+    graph, report, engrams = frequent
+    assert {candidate.kind for candidate in report.candidates} == {'procedure', 'error'}
+    for candidate in report.candidates:
+        subject = engrams[candidate.candidate_id]
+        if candidate.kind == 'procedure':
+            assert candidate.support_kind == 'frequent'
+            assert graph.value(subject, MINER.supportKind) == Literal('frequent')
+            assert graph.value(subject, MINER.qualityVerified) == Literal(False)
+            assert graph.value(subject, ENG.status) == ENG.candidate
+        else:
+            assert candidate.support_kind is None
+            assert (subject, MINER.supportKind, None) not in graph
+            assert (subject, MINER.qualityVerified, None) not in graph
+
+
+@pytest.mark.parametrize('quality', ['absent', 'unreviewed', 'failed', 'wrong_subject'])
+def test_frequent_procedure_holds_without_passing_outcome(frequent, quality):
+    memory, _, engrams = frequent
+    subject, other = list(engrams.values())[:2]
+    records = make_records(subject)
+    records.add((NS.evaluation, EVAL.evidencePassed, Literal(True)))
+    if quality != 'absent':
+        for triple in (
+            (NS.outcome, RDF.type, ENG.Evaluation),
+            (NS.outcome, ENG.evaluationOf, other if quality == 'wrong_subject' else subject),
+            (NS.outcome, ENG.evaluationPassed, Literal(quality != 'failed')),
+            (NS.outcome, EVAL.reviewed, Literal(quality != 'unreviewed')),
+            (NS.outcome, EVAL.outcomeQuality, Literal(True)),
+        ):
+            records.add(triple)
+    graph, report = apply_gates(memory, records)
+    entry, = report['gates']
+    assert report['conforms'] and entry['outcome'] == 'held: no change'
+    assert entry['reason'] == 'frequent_without_quality_signal'
+    assert entry['before'] == entry['after'] and entry['version'] is None
+    assert set(graph) == set(memory) | set(records)
+
+
+def test_frequent_procedure_promotes_when_reviewed_outcome_arrives(frequent):
+    memory, _, engrams = frequent
+    subject = next(iter(engrams.values()))
+    records = make_records(subject)
+    held_graph, _ = apply_gates(memory, records)
+    for triple in (
+        (NS.outcome, RDF.type, ENG.Evaluation),
+        (NS.outcome, ENG.evaluationOf, subject),
+        (NS.outcome, ENG.evaluationPassed, Literal(True)),
+        (NS.outcome, EVAL.reviewed, Literal(True)),
+        (NS.outcome, EVAL.outcomeQuality, Literal(True)),
+    ):
+        records.add(triple)
+    graph, report = apply_gates(held_graph, records)
+    assert report['conforms'] and report['outcomes'] == {'promoted': 1}
+    assert graph.value(subject, ENG.status) == ENG.active
+    assert graph.value(subject, MINER.supportKind) == Literal('frequent')
+    assert graph.value(subject, MINER.qualityVerified) == Literal(True)
+    assert graph.value(subject, MINER.qualityEvaluation) == NS.outcome
+    assert (NS['gate/loop/reconsolidation'], PROV.used, NS.outcome) in graph
+    replay, report = apply_gates(graph, records)
+    assert report['outcomes'] == {'already applied': 1} and isomorphic(graph, replay)
 
 
 @pytest.mark.parametrize('old,new', [('0.60', '0.10'), ('0.05', '0.05')])

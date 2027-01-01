@@ -11,7 +11,7 @@ from rdflib.compare import to_canonical_graph, to_isomorphic
 from rdflib.namespace import RDF, XSD
 
 from .feedback import _record_reconsolidation
-from .rdf_mapper import ENG, PROV, _datetime_literal
+from .rdf_mapper import ENG, MINER, PROV, _datetime_literal
 from .validate import _value, validate_graph
 
 EVAL = Namespace("https://grounded-memory.org/eval/ns#")
@@ -125,6 +125,17 @@ def _trusted(graph: Graph, gate, subject, evaluation) -> bool:
     )
 
 
+def _passing_outcome_evaluation(graph: Graph, subject):
+    for evaluation in sorted(set(graph.subjects(ENG.evaluationOf, subject)), key=str):
+        if ((evaluation, RDF.type, ENG.Evaluation) in graph
+                and _value(graph, evaluation, ENG.evaluationOf) == subject
+                and _value(graph, evaluation, EVAL.outcomeQuality) == _TRUE
+                and _value(graph, evaluation, EVAL.reviewed) == _TRUE
+                and _value(graph, evaluation, ENG.evaluationPassed) == _TRUE):
+            return evaluation
+    return None
+
+
 def _apply_gate(graph: Graph, records: Graph, gate: URIRef, timestamp: Literal | None) -> dict:
     subject = _value(records, gate, ENG.gateSubject)
     decision = _value(records, gate, ENG.gateDecision)
@@ -155,6 +166,13 @@ def _apply_gate(graph: Graph, records: Graph, gate: URIRef, timestamp: Literal |
         return dict(entry, outcome="held: no change")
     if not trusted:
         return dict(entry, outcome="skipped: untrusted or unreviewed")
+    quality_evaluation = None
+    if (decision == ENG.promoted and known and status != ENG.archived
+            and (subject, MINER.supportKind, Literal("frequent")) in graph
+            and (subject, MINER.qualityVerified, _FALSE) in graph):
+        quality_evaluation = _passing_outcome_evaluation(graph, subject)
+        if quality_evaluation is None:
+            return dict(entry, outcome="held: no change", reason="frequent_without_quality_signal")
     if decision != ENG.held and not (decision == ENG.promoted and passed == _TRUE):
         return dict(entry, outcome="skipped: not applicable")
     if not known:
@@ -179,8 +197,13 @@ def _apply_gate(graph: Graph, records: Graph, gate: URIRef, timestamp: Literal |
             raise ValueError(f"Gate loop provenance URI already in use: {node}")
     _record_reconsolidation(
         graph, engram=subject, version=version, retrieval=retrieval, recon=recon,
-        timestamp=_timestamp(records, gate, evaluation, timestamp), sources=(gate, evaluation),
+        timestamp=_timestamp(records, gate, evaluation, timestamp),
+        sources=(gate, evaluation) if quality_evaluation is None else (gate, evaluation, quality_evaluation),
     )
+    if quality_evaluation is not None:
+        graph.set((subject, MINER.qualityVerified, _TRUE))
+        graph.add((subject, MINER.qualityEvaluation, quality_evaluation))
+        entry["quality_evaluation"] = str(quality_evaluation)
     if outcome == "promoted":
         graph.add((subject, ENG.promotedBy, gate))
     if new_status != status:
@@ -216,8 +239,9 @@ def apply_gates(memory: Graph, records: Graph, *, timestamp: str | None = None,
     diff = []
     for gate in gates:
         old, new = gate["before"], gate["after"]
+        reason = f" [{gate['reason']}]" if "reason" in gate else ""
         diff.append(f"{gate['gate']}: {gate['outcome']} ({gate['subject']}: "
-                    f"{old['status']}/{old['strength']} -> {new['status']}/{new['strength']})")
+                    f"{old['status']}/{old['strength']} -> {new['status']}/{new['strength']}){reason}")
     diff.extend(f"{item['feedback']}: {item['outcome']}" for item in feedback)
     report = {
         "before": before, "after": _counts(graph), "gates": gates, "feedback": feedback,

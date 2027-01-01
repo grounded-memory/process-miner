@@ -50,6 +50,11 @@ class ProceduralMemoryCandidate:
     evidence_event_ids: list[str]
     evidence_quotes: dict[str, str]
 
+    @property
+    def support_kind(self) -> str | None:
+        """Procedure discovery measures frequency, not downstream quality."""
+        return "frequent" if self.kind == "procedure" else None
+
 
 @dataclass
 class MiningReport:
