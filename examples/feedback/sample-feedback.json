@@ -1,0 +1,39 @@
+[
+  {
+    "feedback_id": "blind_solver_mismatch",
+    "target_engram_id": "first:error_avoidance",
+    "source_kind": "blind_solver_mismatch",
+    "verdict": "contradict",
+    "trust_level": "reviewedData",
+    "note": "A synthetic blind check did not reproduce the expected outcome.",
+    "timestamp": "2026-01-01T12:00:00Z"
+  },
+  {
+    "feedback_id": "reviewer_comment",
+    "target_engram_id": "first:repeated_procedure",
+    "source_kind": "reviewer_comment",
+    "verdict": "refine",
+    "trust_level": "reviewedData",
+    "note": "Specify when the procedure can proceed.",
+    "revised_content": "Complete the procedure in order. Proceed only after the review check passes.",
+    "timestamp": "2026-01-01T12:01:00Z"
+  },
+  {
+    "feedback_id": "failed_check",
+    "target_engram_id": "first:error_avoidance",
+    "source_kind": "failed_check",
+    "verdict": "contradict",
+    "trust_level": "operatorData",
+    "note": "A second synthetic check failed.",
+    "timestamp": "2026-01-01T12:02:00Z"
+  },
+  {
+    "feedback_id": "external_unreviewed",
+    "target_engram_id": "first:repeated_procedure",
+    "source_kind": "reviewer_comment",
+    "verdict": "retire",
+    "trust_level": "untrustedData",
+    "note": "An unreviewed synthetic comment requests retirement.",
+    "timestamp": "2026-01-01T12:03:00Z"
+  }
+]

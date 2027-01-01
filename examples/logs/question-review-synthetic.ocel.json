@@ -1,0 +1,41 @@
+{
+  "objectTypes": [
+    {"name": "question", "attributes": []}
+  ],
+  "eventTypes": [
+    {"name": "draft", "attributes": []},
+    {"name": "blind_solve", "attributes": [{"name": "status", "type": "string"}]},
+    {"name": "mismatch", "attributes": [{"name": "error_code", "type": "string"}]},
+    {"name": "revision", "attributes": []}
+  ],
+  "objects": [
+    {"id": "q-syn-01", "type": "question", "attributes": [], "relationships": []},
+    {"id": "q-syn-02", "type": "question", "attributes": [], "relationships": []},
+    {"id": "q-syn-03", "type": "question", "attributes": [], "relationships": []},
+    {"id": "q-syn-04", "type": "question", "attributes": [], "relationships": []},
+    {"id": "q-syn-05", "type": "question", "attributes": [], "relationships": []}
+  ],
+  "events": [
+    {"id": "q-syn-01-e01", "type": "draft", "time": "2026-01-01T00:01:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-01", "qualifier": "subject"}]},
+    {"id": "q-syn-01-e02", "type": "blind_solve", "time": "2026-01-01T00:02:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-01", "qualifier": "subject"}]},
+    {"id": "q-syn-01-e03", "type": "mismatch", "time": "2026-01-01T00:03:00Z", "attributes": [{"name": "error_code", "value": "ambiguous_stem"}], "relationships": [{"objectId": "q-syn-01", "qualifier": "subject"}]},
+    {"id": "q-syn-01-e04", "type": "revision", "time": "2026-01-01T00:04:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-01", "qualifier": "subject"}]},
+    {"id": "q-syn-01-e05", "type": "blind_solve", "time": "2026-01-01T00:05:00Z", "attributes": [{"name": "status", "value": "passed"}], "relationships": [{"objectId": "q-syn-01", "qualifier": "subject"}]},
+    {"id": "q-syn-02-e01", "type": "draft", "time": "2026-01-02T00:01:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-02", "qualifier": "subject"}]},
+    {"id": "q-syn-02-e02", "type": "blind_solve", "time": "2026-01-02T00:02:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-02", "qualifier": "subject"}]},
+    {"id": "q-syn-02-e03", "type": "mismatch", "time": "2026-01-02T00:03:00Z", "attributes": [{"name": "error_code", "value": "ambiguous_stem"}], "relationships": [{"objectId": "q-syn-02", "qualifier": "subject"}]},
+    {"id": "q-syn-02-e04", "type": "revision", "time": "2026-01-02T00:04:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-02", "qualifier": "subject"}]},
+    {"id": "q-syn-02-e05", "type": "blind_solve", "time": "2026-01-02T00:05:00Z", "attributes": [{"name": "status", "value": "passed"}], "relationships": [{"objectId": "q-syn-02", "qualifier": "subject"}]},
+    {"id": "q-syn-03-e01", "type": "draft", "time": "2026-01-03T00:01:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-03", "qualifier": "subject"}]},
+    {"id": "q-syn-03-e02", "type": "blind_solve", "time": "2026-01-03T00:02:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-03", "qualifier": "subject"}]},
+    {"id": "q-syn-03-e03", "type": "mismatch", "time": "2026-01-03T00:03:00Z", "attributes": [{"name": "error_code", "value": "distractor_overlap"}], "relationships": [{"objectId": "q-syn-03", "qualifier": "subject"}]},
+    {"id": "q-syn-03-e04", "type": "revision", "time": "2026-01-03T00:04:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-03", "qualifier": "subject"}]},
+    {"id": "q-syn-03-e05", "type": "blind_solve", "time": "2026-01-03T00:05:00Z", "attributes": [{"name": "status", "value": "passed"}], "relationships": [{"objectId": "q-syn-03", "qualifier": "subject"}]},
+    {"id": "q-syn-04-e01", "type": "draft", "time": "2026-01-04T00:01:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-04", "qualifier": "subject"}]},
+    {"id": "q-syn-04-e02", "type": "blind_solve", "time": "2026-01-04T00:02:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-04", "qualifier": "subject"}]},
+    {"id": "q-syn-05-e01", "type": "draft", "time": "2026-01-05T00:01:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-05", "qualifier": "subject"}]},
+    {"id": "q-syn-05-e02", "type": "blind_solve", "time": "2026-01-05T00:02:00Z", "attributes": [], "relationships": [{"objectId": "q-syn-05", "qualifier": "subject"}]}
+  ],
+  "x-grounded-domain": "question_review",
+  "x-grounded-tenant": "tenant-question-review-syn"
+}

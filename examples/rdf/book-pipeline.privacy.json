@@ -1,0 +1,11 @@
+{
+  "local_only": true,
+  "external_calls": 0,
+  "records_scanned": 35,
+  "fields_stripped": 0,
+  "paths_blocked": 0,
+  "violations": [],
+  "passed": true,
+  "timestamp": "2027-01-01T06:01:59.666601+00:00",
+  "checked_source": "book-pipeline-synthetic.ocel.json"
+}

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grounded-process-miner"
+version = "0.1.0"
+description = "Mine OCEL 2.0 agent work logs into evidence-grounded Engram procedural memories with feedback reconsolidation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE", "vendor/engram-ontology/LICENSE-CC-BY-4.0.txt"]
+dependencies = ["rdflib>=7.1.1,<8", "pyshacl>=0.30,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+grounded-process-miner = "grounded_process_miner.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grounded_process_miner"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"vendor/engram-ontology" = "grounded_process_miner/_vendor"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

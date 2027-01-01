@@ -1,0 +1,56 @@
+{
+  "objectTypes": [
+    {"name": "book", "attributes": []}
+  ],
+  "eventTypes": [
+    {"name": "plan", "attributes": []},
+    {"name": "sources", "attributes": []},
+    {"name": "prompts", "attributes": []},
+    {"name": "outsourcing_round", "attributes": []},
+    {"name": "editing", "attributes": []},
+    {"name": "blind_solve", "attributes": [{"name": "error_code", "type": "string"}, {"name": "status", "type": "string"}]},
+    {"name": "build", "attributes": []},
+    {"name": "checks", "attributes": [{"name": "error_code", "type": "string"}, {"name": "status", "type": "string"}]}
+  ],
+  "objects": [
+    {"id": "book-syn-01", "type": "book", "attributes": [], "relationships": []},
+    {"id": "book-syn-02", "type": "book", "attributes": [], "relationships": []},
+    {"id": "book-syn-03", "type": "book", "attributes": [], "relationships": []}
+  ],
+  "events": [
+    {"id": "book-syn-01-e01", "type": "plan", "time": "2026-01-01T00:01:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e02", "type": "sources", "time": "2026-01-01T00:02:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e03", "type": "prompts", "time": "2026-01-01T00:03:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e04", "type": "outsourcing_round", "time": "2026-01-01T00:04:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e05", "type": "editing", "time": "2026-01-01T00:05:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e06", "type": "blind_solve", "time": "2026-01-01T00:06:00Z", "attributes": [{"name": "error_code", "value": "answer_mismatch"}, {"name": "status", "value": "failed"}], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e07", "type": "editing", "time": "2026-01-01T00:07:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e08", "type": "blind_solve", "time": "2026-01-01T00:08:00Z", "attributes": [{"name": "status", "value": "passed"}], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e09", "type": "build", "time": "2026-01-01T00:09:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e10", "type": "checks", "time": "2026-01-01T00:10:00Z", "attributes": [{"name": "error_code", "value": "margin_violation"}, {"name": "status", "value": "failed"}], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e11", "type": "build", "time": "2026-01-01T00:11:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-01-e12", "type": "checks", "time": "2026-01-01T00:12:00Z", "attributes": [{"name": "status", "value": "passed"}], "relationships": [{"objectId": "book-syn-01", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e01", "type": "plan", "time": "2026-01-02T00:01:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e02", "type": "sources", "time": "2026-01-02T00:02:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e03", "type": "prompts", "time": "2026-01-02T00:03:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e04", "type": "outsourcing_round", "time": "2026-01-02T00:04:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e05", "type": "editing", "time": "2026-01-02T00:05:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e06", "type": "blind_solve", "time": "2026-01-02T00:06:00Z", "attributes": [{"name": "error_code", "value": "answer_mismatch"}, {"name": "status", "value": "failed"}], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e07", "type": "editing", "time": "2026-01-02T00:07:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e08", "type": "blind_solve", "time": "2026-01-02T00:08:00Z", "attributes": [{"name": "status", "value": "passed"}], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e09", "type": "build", "time": "2026-01-02T00:09:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e10", "type": "checks", "time": "2026-01-02T00:10:00Z", "attributes": [{"name": "error_code", "value": "margin_violation"}, {"name": "status", "value": "failed"}], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e11", "type": "build", "time": "2026-01-02T00:11:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-02-e12", "type": "checks", "time": "2026-01-02T00:12:00Z", "attributes": [{"name": "status", "value": "passed"}], "relationships": [{"objectId": "book-syn-02", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e01", "type": "plan", "time": "2026-01-03T00:01:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e02", "type": "sources", "time": "2026-01-03T00:02:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e03", "type": "prompts", "time": "2026-01-03T00:03:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e04", "type": "outsourcing_round", "time": "2026-01-03T00:04:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e05", "type": "editing", "time": "2026-01-03T00:05:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e06", "type": "blind_solve", "time": "2026-01-03T00:06:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e07", "type": "build", "time": "2026-01-03T00:07:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]},
+    {"id": "book-syn-03-e08", "type": "checks", "time": "2026-01-03T00:08:00Z", "attributes": [], "relationships": [{"objectId": "book-syn-03", "qualifier": "subject"}]}
+  ],
+  "x-grounded-domain": "book_pipeline",
+  "x-grounded-tenant": "tenant-book-pipeline-syn"
+}

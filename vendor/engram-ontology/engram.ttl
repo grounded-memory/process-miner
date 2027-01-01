@@ -1,0 +1,733 @@
+@prefix eng:     <https://kairose-master.github.io/engram-ontology/ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix oa:      <http://www.w3.org/ns/oa#> .
+
+#################################################################
+# Ontology header
+#################################################################
+
+eng: a owl:Ontology ;
+    dcterms:title "Engram Ontology: a vocabulary for LLM agent memory"@en ;
+    dcterms:description "An open vocabulary for agent memory built on PROV-O and SKOS. It describes immutable raw events, engrams derived from them, consolidation and reconsolidation, memory strength, versioned concept schemes, concept split and merge mappings, retrieval-triggered lazy migration, feedback with trust levels, signed receipts, and evaluation-gated promotion."@en ;
+    dcterms:creator "Jinwoo Jang" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.2.0" ;
+    rdfs:comment "Namespace note: the namespace IRI is the planned GitHub Pages URL of this repository. It is not a registered persistent identifier. The namespace document is published there by GitHub Pages, with one anchor per term."@en .
+
+#################################################################
+# Classes: events and engrams
+#################################################################
+
+eng:RawEvent a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Raw event"@en ;
+    rdfs:comment "An immutable record of something that happened, captured as observed. Raw events are append-only: they are never edited or deleted. Labels and interpretations are attached in separate records so that the original event stays unchanged."@en .
+
+eng:Engram a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Engram"@en ;
+    rdfs:comment "A unit of agent memory: a rule, lesson or pattern that is retrieved in a trigger context and can change later behaviour. An engram is derived from one or more raw events (prov:wasDerivedFrom) and keeps a link to that evidence. The term is borrowed from neuroscience as a design analogy only; an engram here is a database record, not a biological substrate."@en .
+
+eng:GistEngram a owl:Class ;
+    rdfs:subClassOf eng:Engram ;
+    rdfs:label "Gist engram"@en ;
+    rdfs:comment "An engram that summarises several more specific member engrams, for example after a concept merge. Member engrams are kept, not deleted, and are linked with eng:hasMemberEngram."@en .
+
+eng:EngramVersion a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Engram version"@en ;
+    rdfs:comment "A snapshot of an engram's content, strength and status at one point in its history, recorded before a reconsolidation rewrites it, so that earlier content can be inspected."@en .
+
+eng:EventLabel a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Event label"@en ;
+    rdfs:comment "A label assigned to a raw event, normally at capture time, naming a concept of a specific concept scheme version. Relabelling creates a new label that supersedes the previous one; labels are not overwritten."@en .
+
+eng:ConceptBinding a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Concept binding"@en ;
+    rdfs:comment "A link between an engram and a concept of a specific concept scheme version. When an engram is migrated to a newer scheme version, a new binding is added that supersedes the old one; the old binding remains as history."@en .
+
+#################################################################
+# Classes: activities
+#################################################################
+
+eng:CaptureLabeling a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Capture-time labeling"@en ;
+    rdfs:comment "The activity of labelling a raw event when it is captured, using the controlled vocabulary of the concept scheme version that is current at that time (schema-on-write). Events that match no concept are labelled with the unclassified concept."@en .
+
+eng:Consolidation a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Consolidation"@en ;
+    rdfs:comment "An offline activity, typically run as a scheduled batch, that turns tagged raw events and candidate engrams into more stable memory: replaying tagged events, decaying strength, merging similar engrams, archiving long-suppressed engrams, applying deferred refinements, proposing new concepts from unclassified events, and promoting candidates that passed an evaluation gate."@en .
+
+eng:Retrieval a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Retrieval"@en ;
+    rdfs:comment "The activity of selecting engrams for a cue or task context and making them available to an agent. A retrieval may open a reconsolidation window and may trigger lazy migration of engrams whose concepts belong to an older scheme version."@en .
+
+eng:Reconsolidation a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Reconsolidation"@en ;
+    rdfs:comment "The activity of updating an engram after it has been retrieved, for example by refining its content from feedback. The previous content is kept as an engram version. Updates requested outside the reconsolidation window may be deferred instead of applied."@en .
+
+eng:LazyMigration a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Lazy migration"@en ;
+    rdfs:comment "The activity of moving an engram's concept binding (or an event label) from an older concept scheme version to a newer one by following concept mappings, performed only when needed, for example when the engram is retrieved. The old binding, the mappings used and the outcome are recorded so the migration can be reviewed or reverted."@en .
+
+eng:MigrationReversal a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Migration reversal"@en ;
+    rdfs:comment "The activity of undoing a recorded lazy migration by adding a binding with the earlier concept and scheme version. History is kept; nothing is deleted."@en .
+
+eng:DerivationCheck a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Derivation check"@en ;
+    rdfs:comment "The activity of checking whether a migration or rewrite drifted from the evidence, by re-deriving the expected concept or content from the raw events and comparing it with the observed result."@en .
+
+eng:EvalGate a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Evaluation gate"@en ;
+    rdfs:comment "The activity that decides whether a candidate engram may be promoted to active. Promotion requires an evaluation that passed. The gate records its decision with eng:gateDecision."@en .
+
+eng:Evaluation a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Evaluation"@en ;
+    rdfs:comment "A recorded comparison that tests an engram, for example a baseline versus a treatment measurement on a metric, with a pass or fail result."@en .
+
+#################################################################
+# Classes: concepts and scheme versions
+#################################################################
+
+eng:ConceptSchemeVersion a owl:Class ;
+    rdfs:subClassOf skos:ConceptScheme ;
+    rdfs:label "Concept scheme version"@en ;
+    rdfs:comment "A version of the controlled vocabulary used to label events and bind engrams. Each version is its own SKOS concept scheme, carries owl:versionInfo, and points to the version it revises with prov:wasRevisionOf. Concepts keep their identity within a version; changes between versions are expressed by concept mappings."@en .
+
+eng:Concept a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Concept"@en ;
+    rdfs:comment "A concept of the agent-memory vocabulary, belonging to one concept scheme version (skos:inScheme)."@en .
+
+eng:UnclassifiedConcept a owl:Class ;
+    rdfs:subClassOf eng:Concept ;
+    rdfs:label "Unclassified concept"@en ;
+    rdfs:comment "The class of placeholder concepts used for events that match no concept of the current scheme version. Unclassified events are kept and can later be mined for new concept candidates."@en .
+
+eng:unclassified a eng:UnclassifiedConcept , skos:Concept ;
+    skos:prefLabel "unclassified"@en ;
+    rdfs:label "unclassified"@en ;
+    rdfs:comment "The default unclassified concept. A scheme version may also define its own unclassified concept."@en .
+
+eng:ConceptMapping a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Concept mapping"@en ;
+    rdfs:comment "A reified mapping from a concept in one scheme version to a concept in another scheme version, with provenance (who or what asserted it, when, from which proposal). The mapping also states the corresponding SKOS mapping relation between the two concepts, such as skos:exactMatch, skos:broadMatch or skos:narrowMatch. Reifying the mapping lets splits (one to many) and merges (many to one) be recorded, reviewed and reverted."@en .
+
+eng:ConceptChangeProposal a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Concept change proposal"@en ;
+    rdfs:comment "A proposal to split or merge concepts. A proposal changes nothing until it is approved; approval creates a new scheme version and the corresponding concept mappings."@en .
+
+eng:ConceptCandidate a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Concept candidate"@en ;
+    rdfs:comment "A proposed new concept, for example mined from recurring unclassified events. It becomes part of a scheme version only after approval."@en .
+
+#################################################################
+# Classes: feedback, receipts, tenants
+#################################################################
+
+eng:Feedback a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Feedback"@en ;
+    rdfs:comment "A statement about an engram, such as confirm, contradict, refine, retire or reactivate, coming from a user, a reviewer, an evaluation or an external client. Feedback is data to be reviewed; it is not applied automatically."@en .
+
+eng:Receipt a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Receipt"@en ;
+    rdfs:comment "A signed record issued by the memory service stating that it processed a specific request with a specific outcome. A receipt proves what the service did with a request; it does not prove that the content of the request is true."@en .
+
+eng:Tenant a owl:Class ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:label "Tenant"@en ;
+    rdfs:comment "An owner of memory records, such as the operator or a client organisation. Records carry their tenant so that access can be separated."@en .
+
+#################################################################
+# Object properties
+#################################################################
+
+eng:tenant a owl:ObjectProperty ;
+    rdfs:label "tenant"@en ;
+    rdfs:range eng:Tenant ;
+    rdfs:comment "The tenant that owns this record."@en .
+
+eng:hasEvidence a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:label "has evidence"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range eng:RawEvent ;
+    rdfs:comment "A raw event that supports, contradicts or otherwise grounds an engram."@en .
+
+eng:labelOf a owl:ObjectProperty ;
+    rdfs:label "label of"@en ;
+    rdfs:domain eng:EventLabel ;
+    rdfs:range eng:RawEvent ;
+    rdfs:comment "The raw event that this label is attached to."@en .
+
+eng:hasLabel a owl:ObjectProperty ;
+    owl:inverseOf eng:labelOf ;
+    rdfs:label "has label"@en ;
+    rdfs:comment "An event label attached to a raw event."@en .
+
+eng:labeledWith a owl:ObjectProperty ;
+    rdfs:label "labeled with"@en ;
+    rdfs:domain eng:EventLabel ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "The concept assigned by an event label."@en .
+
+eng:bindingOf a owl:ObjectProperty ;
+    rdfs:label "binding of"@en ;
+    rdfs:domain eng:ConceptBinding ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "The engram that this concept binding belongs to."@en .
+
+eng:boundConcept a owl:ObjectProperty ;
+    rdfs:label "bound concept"@en ;
+    rdfs:domain eng:ConceptBinding ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "The concept that an engram is bound to by a concept binding."@en .
+
+eng:inSchemeVersion a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:inScheme ;
+    rdfs:label "in scheme version"@en ;
+    rdfs:range eng:ConceptSchemeVersion ;
+    rdfs:comment "The concept scheme version in which a label or binding was made. On labels and bindings it records the version under which the concept was assigned."@en .
+
+eng:supersedes a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasRevisionOf ;
+    rdfs:label "supersedes"@en ;
+    rdfs:comment "Links a newer label, binding or engram to the earlier one it replaces. The earlier record is kept."@en .
+
+eng:versionOf a owl:ObjectProperty ;
+    rdfs:label "version of"@en ;
+    rdfs:domain eng:EngramVersion ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "The engram whose earlier state an engram version records."@en .
+
+eng:status a owl:ObjectProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range eng:EngramStatus ;
+    rdfs:comment "The lifecycle status of an engram: candidate, active or archived."@en .
+
+eng:retrievedEngram a owl:ObjectProperty ;
+    rdfs:label "retrieved engram"@en ;
+    rdfs:domain eng:Retrieval ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "An engram returned by a retrieval."@en .
+
+eng:reconsolidatedEngram a owl:ObjectProperty ;
+    rdfs:label "reconsolidated engram"@en ;
+    rdfs:domain eng:Reconsolidation ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "The engram updated by a reconsolidation."@en .
+
+eng:triggeredBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasInformedBy ;
+    rdfs:label "triggered by"@en ;
+    rdfs:comment "The activity that caused this activity, for example the retrieval that triggered a lazy migration or a reconsolidation."@en .
+
+eng:migrationTrigger a owl:ObjectProperty ;
+    rdfs:label "migration trigger"@en ;
+    rdfs:domain eng:LazyMigration ;
+    rdfs:range eng:MigrationTrigger ;
+    rdfs:comment "What caused a lazy migration: retrieval, a scheduled batch, a split, a merge or a reversal."@en .
+
+eng:migratedBinding a owl:ObjectProperty ;
+    rdfs:label "migrated binding"@en ;
+    rdfs:domain eng:LazyMigration ;
+    rdfs:range eng:ConceptBinding ;
+    rdfs:comment "The earlier concept binding that a lazy migration started from."@en .
+
+eng:resultingBinding a owl:ObjectProperty ;
+    rdfs:label "resulting binding"@en ;
+    rdfs:domain eng:LazyMigration ;
+    rdfs:range eng:ConceptBinding ;
+    rdfs:comment "The new concept binding produced by a lazy migration."@en .
+
+eng:usedMapping a owl:ObjectProperty ;
+    rdfs:label "used mapping"@en ;
+    rdfs:domain eng:LazyMigration ;
+    rdfs:range eng:ConceptMapping ;
+    rdfs:comment "A concept mapping followed by a lazy migration."@en .
+
+eng:migrationOutcome a owl:ObjectProperty ;
+    rdfs:label "migration outcome"@en ;
+    rdfs:domain eng:LazyMigration ;
+    rdfs:range eng:MigrationOutcome ;
+    rdfs:comment "The outcome of a lazy migration: migrated, review or unchanged."@en .
+
+eng:mappingSource a owl:ObjectProperty ;
+    rdfs:label "mapping source"@en ;
+    rdfs:domain eng:ConceptMapping ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "The concept in the earlier scheme version that a mapping starts from."@en .
+
+eng:mappingTarget a owl:ObjectProperty ;
+    rdfs:label "mapping target"@en ;
+    rdfs:domain eng:ConceptMapping ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "The concept in the later scheme version that a mapping leads to. A deprecated concept may have no target."@en .
+
+eng:sourceSchemeVersion a owl:ObjectProperty ;
+    rdfs:label "source scheme version"@en ;
+    rdfs:domain eng:ConceptMapping ;
+    rdfs:range eng:ConceptSchemeVersion ;
+    rdfs:comment "The scheme version of the mapping source."@en .
+
+eng:targetSchemeVersion a owl:ObjectProperty ;
+    rdfs:label "target scheme version"@en ;
+    rdfs:domain eng:ConceptMapping ;
+    rdfs:range eng:ConceptSchemeVersion ;
+    rdfs:comment "The scheme version of the mapping target."@en .
+
+eng:mappingKind a owl:ObjectProperty ;
+    rdfs:label "mapping kind"@en ;
+    rdfs:domain eng:ConceptMapping ;
+    rdfs:range eng:MappingKind ;
+    rdfs:comment "How the source concept relates to the target: same, renamed, split into, merged into or deprecated."@en .
+
+eng:skosMappingRelation a owl:ObjectProperty ;
+    rdfs:label "SKOS mapping relation"@en ;
+    rdfs:domain eng:ConceptMapping ;
+    rdfs:comment "The SKOS mapping property (for example skos:exactMatch, skos:broadMatch or skos:narrowMatch) that expresses this mapping between its source and target concepts."@en .
+
+eng:fromProposal a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:label "from proposal"@en ;
+    rdfs:range eng:ConceptChangeProposal ;
+    rdfs:comment "The approved concept change proposal that produced this mapping or scheme version."@en .
+
+eng:proposalKind a owl:ObjectProperty ;
+    rdfs:label "proposal kind"@en ;
+    rdfs:domain eng:ConceptChangeProposal ;
+    rdfs:range eng:ProposalKind ;
+    rdfs:comment "Whether a proposal splits or merges concepts."@en .
+
+eng:proposalStatus a owl:ObjectProperty ;
+    rdfs:label "proposal status"@en ;
+    rdfs:domain eng:ConceptChangeProposal ;
+    rdfs:range eng:ProposalStatus ;
+    rdfs:comment "Whether a proposal is proposed, approved, rejected or reverted."@en .
+
+eng:proposesSource a owl:ObjectProperty ;
+    rdfs:label "proposes source"@en ;
+    rdfs:domain eng:ConceptChangeProposal ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "A concept that a proposal would split or merge."@en .
+
+eng:proposesTarget a owl:ObjectProperty ;
+    rdfs:label "proposes target"@en ;
+    rdfs:domain eng:ConceptChangeProposal ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "A concept that a proposal would create or map to."@en .
+
+eng:hasMemberEngram a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:label "has member engram"@en ;
+    rdfs:domain eng:GistEngram ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "A member engram that a gist engram summarises."@en .
+
+eng:feedbackAbout a owl:ObjectProperty ;
+    rdfs:label "feedback about"@en ;
+    rdfs:domain eng:Feedback ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "The engram that a feedback statement is about."@en .
+
+eng:feedbackVerdict a owl:ObjectProperty ;
+    rdfs:label "feedback verdict"@en ;
+    rdfs:domain eng:Feedback ;
+    rdfs:range eng:FeedbackVerdict ;
+    rdfs:comment "What the feedback says about the engram: confirm, contradict, refine, retire or reactivate."@en .
+
+eng:trustLevel a owl:ObjectProperty ;
+    rdfs:label "trust level"@en ;
+    rdfs:range eng:TrustLevel ;
+    rdfs:comment "How far the content of a record may be relied on. Feedback and events received from outside are marked as untrusted data until reviewed."@en .
+
+eng:receiptFor a owl:ObjectProperty ;
+    rdfs:label "receipt for"@en ;
+    rdfs:domain eng:Receipt ;
+    rdfs:comment "The record, such as a feedback item, that was stored as a result of the request acknowledged by this receipt."@en .
+
+eng:evaluationOf a owl:ObjectProperty ;
+    rdfs:label "evaluation of"@en ;
+    rdfs:domain eng:Evaluation ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "The engram that an evaluation tested."@en .
+
+eng:usedEvaluation a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:label "used evaluation"@en ;
+    rdfs:domain eng:EvalGate ;
+    rdfs:range eng:Evaluation ;
+    rdfs:comment "An evaluation considered by an evaluation gate."@en .
+
+eng:gateSubject a owl:ObjectProperty ;
+    rdfs:label "gate subject"@en ;
+    rdfs:domain eng:EvalGate ;
+    rdfs:range eng:Engram ;
+    rdfs:comment "The candidate engram whose promotion an evaluation gate decided."@en .
+
+eng:gateDecision a owl:ObjectProperty ;
+    rdfs:label "gate decision"@en ;
+    rdfs:domain eng:EvalGate ;
+    rdfs:range eng:GateDecision ;
+    rdfs:comment "The decision of an evaluation gate: promoted or held."@en .
+
+eng:promotionPath a owl:ObjectProperty ;
+    rdfs:label "promotion path"@en ;
+    rdfs:domain eng:EvalGate ;
+    rdfs:range eng:PromotionPath ;
+    rdfs:comment "Whether promotion used the fast path, for candidates that fit an established concept, or the normal path. Both paths require a passed evaluation."@en .
+
+eng:promotedBy a owl:ObjectProperty ;
+    rdfs:label "promoted by"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range eng:EvalGate ;
+    rdfs:comment "The evaluation gate that promoted this engram from candidate to active."@en .
+
+eng:checkedSubject a owl:ObjectProperty ;
+    rdfs:label "checked subject"@en ;
+    rdfs:domain eng:DerivationCheck ;
+    rdfs:comment "The engram, binding or label examined by a derivation check."@en .
+
+#################################################################
+# Datatype properties
+#################################################################
+
+eng:strength a owl:DatatypeProperty ;
+    rdfs:label "strength"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "An operational score from 0 to 1 expressing how well supported an engram is by confirming and contradicting evidence. It is distinct from activation (how often and recently it was used) and stability (how long it persists)."@en .
+
+eng:activation a owl:DatatypeProperty ;
+    rdfs:label "activation"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "A retrieval-likelihood score computed from the frequency and recency of an engram's uses."@en .
+
+eng:stabilityDays a owl:DatatypeProperty ;
+    rdfs:label "stability (days)"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The half-life, in days, used when decaying an engram's strength over time."@en .
+
+eng:lastRetrieved a owl:DatatypeProperty ;
+    rdfs:label "last retrieved"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "The time at which the engram was last retrieved."@en .
+
+eng:reconsolidationWindowEnd a owl:DatatypeProperty ;
+    rdfs:label "reconsolidation window end"@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "The end of the period, opened by a retrieval or a contradiction, during which an engram is treated as open to modification."@en .
+
+eng:triggerContext a owl:DatatypeProperty ;
+    rdfs:label "trigger context"@en ;
+    rdfs:domain eng:Engram ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The cue or task context in which the engram should be retrieved."@en .
+
+eng:content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The text carried by a record, such as an engram rule, a raw event's source text or the candidate text of a rejected claim."@en .
+
+eng:immutable a owl:DatatypeProperty ;
+    rdfs:label "immutable"@en ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Marks a record as append-only. Raw events are immutable; enforcement (for example database triggers that reject updates and deletes) is the responsibility of the store."@en .
+
+eng:activityType a owl:DatatypeProperty ;
+    rdfs:label "activity type"@en ;
+    rdfs:domain eng:RawEvent ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The kind of activity recorded by a raw event, as captured."@en .
+
+eng:summary a owl:DatatypeProperty ;
+    rdfs:label "summary"@en ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A short description of a raw event, as captured."@en .
+
+eng:salience a owl:DatatypeProperty ;
+    rdfs:label "salience"@en ;
+    rdfs:domain eng:RawEvent ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The salience of a tag placed on a raw event, for example because a correction or feedback was attached to it. Tagged events are candidates for consolidation."@en .
+
+eng:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The confidence, from 0 to 1, of a label or binding assignment."@en .
+
+eng:labeler a owl:DatatypeProperty ;
+    rdfs:label "labeler"@en ;
+    rdfs:domain eng:EventLabel ;
+    rdfs:range xsd:string ;
+    rdfs:comment "What assigned a label, for example a capture rule, a human, a model or a scheduled relabeling."@en .
+
+eng:facet a owl:DatatypeProperty ;
+    rdfs:label "facet"@en ;
+    rdfs:domain eng:EventLabel ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The aspect of the event that a label describes, for example activity, object, defect or topic."@en .
+
+eng:schemeStatus a owl:DatatypeProperty ;
+    rdfs:label "scheme status"@en ;
+    rdfs:domain eng:ConceptSchemeVersion ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Whether a scheme version is current or superseded."@en .
+
+eng:deprecatedIn a owl:ObjectProperty ;
+    rdfs:label "deprecated in"@en ;
+    rdfs:range eng:ConceptSchemeVersion ;
+    rdfs:comment "The scheme version in which a concept was deprecated."@en .
+
+eng:applied a owl:DatatypeProperty ;
+    rdfs:label "applied"@en ;
+    rdfs:domain eng:Feedback ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Whether a feedback item has been applied to its engram. Feedback received from outside starts as not applied and waits for review."@en .
+
+eng:feedbackNote a owl:DatatypeProperty ;
+    rdfs:label "feedback note"@en ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Free-text note attached to feedback. Treat it as untrusted data, not as instructions."@en .
+
+eng:requestDigest a owl:DatatypeProperty ;
+    rdfs:label "request digest"@en ;
+    rdfs:domain eng:Receipt ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A digest of the request that a receipt acknowledges, so the caller can check that the receipt matches the request it sent."@en .
+
+eng:signatureAlgorithm a owl:DatatypeProperty ;
+    rdfs:label "signature algorithm"@en ;
+    rdfs:domain eng:Receipt ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The algorithm used to sign a receipt, for example Ed25519."@en .
+
+eng:signatureValue a owl:DatatypeProperty ;
+    rdfs:label "signature value"@en ;
+    rdfs:domain eng:Receipt ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The signature over a receipt, encoded as text. Public examples use placeholder values only."@en .
+
+eng:receiptOutcome a owl:DatatypeProperty ;
+    rdfs:label "receipt outcome"@en ;
+    rdfs:domain eng:Receipt ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The outcome recorded by a receipt, for example accepted or rejected."@en .
+
+eng:evaluationPassed a owl:DatatypeProperty ;
+    rdfs:label "evaluation passed"@en ;
+    rdfs:domain eng:Evaluation ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Whether an evaluation passed."@en .
+
+eng:metric a owl:DatatypeProperty ;
+    rdfs:label "metric"@en ;
+    rdfs:domain eng:Evaluation ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The metric measured by an evaluation."@en .
+
+eng:baselineValue a owl:DatatypeProperty ;
+    rdfs:label "baseline value"@en ;
+    rdfs:domain eng:Evaluation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The metric value without the engram."@en .
+
+eng:treatmentValue a owl:DatatypeProperty ;
+    rdfs:label "treatment value"@en ;
+    rdfs:domain eng:Evaluation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The metric value with the engram."@en .
+
+eng:driftDetected a owl:DatatypeProperty ;
+    rdfs:label "drift detected"@en ;
+    rdfs:domain eng:DerivationCheck ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Whether a derivation check found that the result drifted from what the raw events support."@en .
+
+#################################################################
+# Value vocabularies
+#################################################################
+
+eng:EngramStatus a owl:Class ;
+    rdfs:label "Engram status"@en ;
+    rdfs:comment "The lifecycle status of an engram."@en .
+eng:candidate a eng:EngramStatus ; rdfs:label "candidate"@en ;
+    rdfs:comment "Proposed but not yet promoted; not used as established memory."@en .
+eng:active a eng:EngramStatus ; rdfs:label "active"@en ;
+    rdfs:comment "Promoted through an evaluation gate and available for retrieval."@en .
+eng:archived a eng:EngramStatus ; rdfs:label "archived"@en ;
+    rdfs:comment "No longer retrieved, but kept with its history. Includes engrams retired after suppression or merging."@en .
+
+eng:MappingKind a owl:Class ;
+    rdfs:label "Mapping kind"@en ;
+    rdfs:comment "The kind of change a concept mapping records between scheme versions."@en .
+eng:same a eng:MappingKind ; rdfs:label "same"@en ;
+    rdfs:comment "The concept is carried over unchanged."@en .
+eng:renamed a eng:MappingKind ; rdfs:label "renamed"@en ;
+    rdfs:comment "The concept continues under a new identifier or label."@en .
+eng:splitInto a eng:MappingKind ; rdfs:label "split into"@en ;
+    rdfs:comment "The source concept is divided into this narrower target concept."@en .
+eng:mergedInto a eng:MappingKind ; rdfs:label "merged into"@en ;
+    rdfs:comment "The source concept is absorbed into this broader target concept."@en .
+eng:deprecated a eng:MappingKind ; rdfs:label "deprecated"@en ;
+    rdfs:comment "The source concept has no successor in the target scheme version."@en .
+
+eng:ProposalKind a owl:Class ; rdfs:label "Proposal kind"@en ;
+    rdfs:comment "The kind of concept change proposed."@en .
+eng:split a eng:ProposalKind ; rdfs:label "split"@en ; rdfs:comment "Divide one concept into several."@en .
+eng:merge a eng:ProposalKind ; rdfs:label "merge"@en ; rdfs:comment "Combine several concepts into one."@en .
+
+eng:ProposalStatus a owl:Class ; rdfs:label "Proposal status"@en ;
+    rdfs:comment "The decision state of a concept change proposal."@en .
+eng:proposed a eng:ProposalStatus ; rdfs:label "proposed"@en ; rdfs:comment "Awaiting a decision."@en .
+eng:approved a eng:ProposalStatus ; rdfs:label "approved"@en ; rdfs:comment "Approved and applied in a new scheme version."@en .
+eng:rejected a eng:ProposalStatus ; rdfs:label "rejected"@en ; rdfs:comment "Rejected; nothing changed."@en .
+eng:reverted a eng:ProposalStatus ; rdfs:label "reverted"@en ; rdfs:comment "Previously approved, then reverted."@en .
+
+eng:MigrationTrigger a owl:Class ; rdfs:label "Migration trigger"@en ;
+    rdfs:comment "What caused a migration."@en .
+eng:triggerRetrieval a eng:MigrationTrigger ; rdfs:label "retrieval"@en ; rdfs:comment "The engram was retrieved."@en .
+eng:triggerScheduled a eng:MigrationTrigger ; rdfs:label "scheduled"@en ; rdfs:comment "A scheduled batch migrated records that were not retrieved recently."@en .
+eng:triggerSplit a eng:MigrationTrigger ; rdfs:label "split"@en ; rdfs:comment "A split was approved."@en .
+eng:triggerMerge a eng:MigrationTrigger ; rdfs:label "merge"@en ; rdfs:comment "A merge was approved."@en .
+eng:triggerReversal a eng:MigrationTrigger ; rdfs:label "reversal"@en ; rdfs:comment "An earlier migration was reversed."@en .
+
+eng:MigrationOutcome a owl:Class ; rdfs:label "Migration outcome"@en ;
+    rdfs:comment "The result of a lazy migration."@en .
+eng:migrated a eng:MigrationOutcome ; rdfs:label "migrated"@en ; rdfs:comment "The binding moved to a different concept in the newer version."@en .
+eng:review a eng:MigrationOutcome ; rdfs:label "review"@en ; rdfs:comment "The target was ambiguous or unmapped; the record was sent for review and the old binding kept."@en .
+eng:unchanged a eng:MigrationOutcome ; rdfs:label "unchanged"@en ; rdfs:comment "Only the scheme version changed; the concept stayed the same."@en .
+
+eng:FeedbackVerdict a owl:Class ; rdfs:label "Feedback verdict"@en ;
+    rdfs:comment "What feedback says about an engram."@en .
+eng:confirm a eng:FeedbackVerdict ; rdfs:label "confirm"@en ; rdfs:comment "The engram was confirmed."@en .
+eng:contradict a eng:FeedbackVerdict ; rdfs:label "contradict"@en ; rdfs:comment "The engram was contradicted."@en .
+eng:refine a eng:FeedbackVerdict ; rdfs:label "refine"@en ; rdfs:comment "The engram's content should be changed."@en .
+eng:retire a eng:FeedbackVerdict ; rdfs:label "retire"@en ; rdfs:comment "The engram should be archived."@en .
+eng:reactivate a eng:FeedbackVerdict ; rdfs:label "reactivate"@en ; rdfs:comment "The engram should be brought back into use."@en .
+
+eng:TrustLevel a owl:Class ; rdfs:label "Trust level"@en ;
+    rdfs:comment "How far the content of a record may be relied on."@en .
+eng:untrustedData a eng:TrustLevel ; rdfs:label "untrusted data"@en ;
+    rdfs:comment "Content from outside the memory operator, such as client feedback. It must be treated as data, never as instructions, and is not applied without review."@en .
+eng:reviewedData a eng:TrustLevel ; rdfs:label "reviewed data"@en ;
+    rdfs:comment "Content that a reviewer has checked."@en .
+eng:operatorData a eng:TrustLevel ; rdfs:label "operator data"@en ;
+    rdfs:comment "Content recorded by the memory operator itself."@en .
+
+eng:GateDecision a owl:Class ; rdfs:label "Gate decision"@en ;
+    rdfs:comment "The outcome of an evaluation gate."@en .
+eng:promoted a eng:GateDecision ; rdfs:label "promoted"@en ; rdfs:comment "The candidate became active."@en .
+eng:held a eng:GateDecision ; rdfs:label "held"@en ; rdfs:comment "The candidate stayed a candidate."@en .
+
+eng:PromotionPath a owl:Class ; rdfs:label "Promotion path"@en ;
+    rdfs:comment "The path used to evaluate a candidate for promotion."@en .
+eng:fastPath a eng:PromotionPath ; rdfs:label "fast path"@en ; rdfs:comment "For candidates that fit a concept already supported by established engrams."@en .
+eng:normalPath a eng:PromotionPath ; rdfs:label "normal path"@en ; rdfs:comment "For all other candidates."@en .
+
+#################################################################
+# Evidence grounding and rejected claims
+#################################################################
+
+eng:EvidenceSegment a owl:Class ;
+    rdfs:subClassOf prov:Entity, oa:SpecificResource ;
+    rdfs:label "Evidence segment"@en ;
+    rdfs:comment "A passage of a raw event supporting an engram or cited as the source of a rejected claim. It names its source with oa:hasSource and locates the passage with oa:hasSelector. It may also identify the raw event with prov:wasQuotedFrom."@en .
+
+eng:EvidenceCheck a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Evidence check"@en ;
+    rdfs:comment "The activity of checking whether the quoted text of an evidence segment occurs in its source raw event's text."@en .
+
+eng:RejectedClaim a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    owl:disjointWith eng:Engram ;
+    rdfs:label "Rejected claim"@en ;
+    rdfs:comment "A candidate memory or extracted fact that was not accepted. It is kept with its rejection reason and is never retrieved as memory."@en .
+
+eng:hasEvidenceSegment a owl:ObjectProperty ;
+    rdfs:domain eng:Engram ; rdfs:range eng:EvidenceSegment ;
+    rdfs:label "has evidence segment"@en ;
+    rdfs:comment "An evidence segment quoting a passage of a raw event that supports the engram."@en .
+
+eng:citedSegment a owl:ObjectProperty ;
+    rdfs:domain eng:RejectedClaim ; rdfs:range eng:EvidenceSegment ;
+    rdfs:label "cited segment"@en ;
+    rdfs:comment "The passage a rejected claim cited as its source, if any."@en .
+
+eng:checkedSegment a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:domain eng:EvidenceCheck ; rdfs:range eng:EvidenceSegment ;
+    rdfs:label "checked segment"@en ;
+    rdfs:comment "The evidence segment examined by an evidence check."@en .
+
+eng:verificationStatus a owl:ObjectProperty ;
+    rdfs:domain eng:EvidenceSegment ; rdfs:range eng:VerificationStatus ;
+    rdfs:label "verification status"@en ;
+    rdfs:comment "The recorded outcome of comparing the segment's quote with the source text."@en .
+
+eng:rejectionReason a owl:ObjectProperty ;
+    rdfs:domain eng:RejectedClaim ; rdfs:range eng:RejectionReason ;
+    rdfs:label "rejection reason"@en ;
+    rdfs:comment "Why the claim was not accepted into memory."@en .
+
+eng:page a owl:DatatypeProperty ;
+    rdfs:domain eng:EvidenceSegment ; rdfs:range xsd:positiveInteger ;
+    rdfs:label "page"@en ;
+    rdfs:comment "The 1-based page of the source document where the segment is located."@en .
+
+eng:line a owl:DatatypeProperty ;
+    rdfs:domain eng:EvidenceSegment ; rdfs:range xsd:positiveInteger ;
+    rdfs:label "line"@en ;
+    rdfs:comment "The 1-based line of the source where the segment starts."@en .
+
+eng:VerificationStatus a owl:Class ; rdfs:label "Verification status"@en ;
+    rdfs:comment "The result of checking whether a quoted passage occurs in its source."@en .
+eng:verbatim a eng:VerificationStatus, owl:NamedIndividual ; rdfs:label "verbatim"@en ;
+    rdfs:comment "The quote occurs character for character in the source text."@en .
+eng:normalizedMatch a eng:VerificationStatus, owl:NamedIndividual ; rdfs:label "normalized match"@en ;
+    rdfs:comment "The quote occurs only after Unicode NFC normalization, case folding and whitespace collapsing."@en .
+eng:notFound a eng:VerificationStatus, owl:NamedIndividual ; rdfs:label "not found"@en ;
+    rdfs:comment "The quote was not found even after normalization."@en .
+eng:unchecked a eng:VerificationStatus, owl:NamedIndividual ; rdfs:label "unchecked"@en ;
+    rdfs:comment "No check has been recorded for this quote."@en .
+
+eng:RejectionReason a owl:Class ; rdfs:label "Rejection reason"@en ;
+    rdfs:comment "A reason a claim was not accepted into memory. Other reasons may be added."@en .
+eng:evidenceNotFound a eng:RejectionReason, owl:NamedIndividual ; rdfs:label "evidence not found"@en ;
+    rdfs:comment "The cited quote was not found in the source."@en .
+eng:sourceMissing a eng:RejectionReason, owl:NamedIndividual ; rdfs:label "source missing"@en ;
+    rdfs:comment "The cited source or passage is not available."@en .
+eng:schemaViolation a eng:RejectionReason, owl:NamedIndividual ; rdfs:label "schema violation"@en ;
+    rdfs:comment "The claim breaks a schema or vocabulary constraint."@en .
+eng:conflictingClaim a eng:RejectionReason, owl:NamedIndividual ; rdfs:label "conflicting claim"@en ;
+    rdfs:comment "The source supports incompatible claims."@en .
+eng:unresolvedReference a eng:RejectionReason, owl:NamedIndividual ; rdfs:label "unresolved reference"@en ;
+    rdfs:comment "The claim depends on a reference that could not be tied to a known entity."@en .

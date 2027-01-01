@@ -1,0 +1,2578 @@
+@prefix eng: <https://kairose-master.github.io/engram-ontology/ns#> .
+@prefix miner: <https://grounded-memory.org/process-miner/ns#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://grounded-memory.org/process-miner/run#feedback/blind_solver_mismatch/reconsolidation> a eng:Reconsolidation ;
+    prov:generated <https://grounded-memory.org/process-miner/run#feedback/blind_solver_mismatch/version> ;
+    prov:startedAtTime "2026-01-01T12:00:00Z"^^xsd:dateTime ;
+    prov:used <https://grounded-memory.org/process-miner/run#feedback/blind_solver_mismatch> ;
+    eng:reconsolidatedEngram <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> ;
+    eng:triggeredBy <https://grounded-memory.org/process-miner/run#feedback/blind_solver_mismatch/retrieval> .
+
+<https://grounded-memory.org/process-miner/run#feedback/external_unreviewed> a eng:Feedback ;
+    prov:generatedAtTime "2026-01-01T12:03:00Z"^^xsd:dateTime ;
+    miner:sourceKind "reviewer_comment" ;
+    eng:applied false ;
+    eng:feedbackAbout <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> ;
+    eng:feedbackNote "An unreviewed synthetic comment requests retirement." ;
+    eng:feedbackVerdict eng:retire ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> ;
+    eng:trustLevel eng:untrustedData .
+
+<https://grounded-memory.org/process-miner/run#feedback/failed_check/reconsolidation> a eng:Reconsolidation ;
+    prov:generated <https://grounded-memory.org/process-miner/run#feedback/failed_check/version> ;
+    prov:startedAtTime "2026-01-01T12:02:00Z"^^xsd:dateTime ;
+    prov:used <https://grounded-memory.org/process-miner/run#feedback/failed_check> ;
+    eng:reconsolidatedEngram <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> ;
+    eng:triggeredBy <https://grounded-memory.org/process-miner/run#feedback/failed_check/retrieval> .
+
+<https://grounded-memory.org/process-miner/run#feedback/reviewer_comment/reconsolidation> a eng:Reconsolidation ;
+    prov:generated <https://grounded-memory.org/process-miner/run#feedback/reviewer_comment/version> ;
+    prov:startedAtTime "2026-01-01T12:01:00Z"^^xsd:dateTime ;
+    prov:used <https://grounded-memory.org/process-miner/run#feedback/reviewer_comment> ;
+    eng:reconsolidatedEngram <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> ;
+    eng:triggeredBy <https://grounded-memory.org/process-miner/run#feedback/reviewer_comment/retrieval> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e06] time=2026-01-01T00:06:00Z step=blind_solve objects=book-syn-01 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e06] time=2026-01-02T00:06:00Z step=blind_solve objects=book-syn-02 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e10] time=2026-01-01T00:10:00Z step=checks objects=book-syn-01 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e10] time=2026-01-02T00:10:00Z step=checks objects=book-syn-02 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e06] time=2026-01-01T00:06:00Z step=blind_solve objects=book-syn-01 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e07] time=2026-01-01T00:07:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e08] time=2026-01-01T00:08:00Z step=blind_solve objects=book-syn-01 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e06] time=2026-01-02T00:06:00Z step=blind_solve objects=book-syn-02 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e07] time=2026-01-02T00:07:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e08] time=2026-01-02T00:08:00Z step=blind_solve objects=book-syn-02 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e09] time=2026-01-01T00:09:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e10] time=2026-01-01T00:10:00Z step=checks objects=book-syn-01 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e11] time=2026-01-01T00:11:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e09] time=2026-01-02T00:09:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e10] time=2026-01-02T00:10:00Z step=checks objects=book-syn-02 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e11] time=2026-01-02T00:11:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e10] time=2026-01-01T00:10:00Z step=checks objects=book-syn-01 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e11] time=2026-01-01T00:11:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 95 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e12] time=2026-01-01T00:12:00Z step=checks objects=book-syn-01 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e10] time=2026-01-02T00:10:00Z step=checks objects=book-syn-02 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e11] time=2026-01-02T00:11:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 95 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e12] time=2026-01-02T00:12:00Z step=checks objects=book-syn-02 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e05] time=2026-01-01T00:05:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e06] time=2026-01-01T00:06:00Z step=blind_solve objects=book-syn-01 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e07] time=2026-01-01T00:07:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e05] time=2026-01-02T00:05:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e06] time=2026-01-02T00:06:00Z step=blind_solve objects=book-syn-02 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e07] time=2026-01-02T00:07:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e01> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e01> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 80 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e01] time=2026-01-01T00:01:00Z step=plan objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/10> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/10/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/10/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/10/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/10/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e10] time=2026-01-01T00:10:00Z step=checks objects=book-syn-01 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/11> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/11/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/11/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/11/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/11/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e11] time=2026-01-01T00:11:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/12> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/12/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/12/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/12/position> a oa:TextPositionSelector ;
+    oa:end 95 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/12/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e12] time=2026-01-01T00:12:00Z step=checks objects=book-syn-01 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/13> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/13/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/13/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e01> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e01> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/13/position> a oa:TextPositionSelector ;
+    oa:end 80 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/13/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e01] time=2026-01-02T00:01:00Z step=plan objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/14> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/14/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/14/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/14/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/14/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e02] time=2026-01-02T00:02:00Z step=sources objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/15> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/15/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/15/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/15/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/15/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e03] time=2026-01-02T00:03:00Z step=prompts objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/16> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/16/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/16/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/16/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/16/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e04] time=2026-01-02T00:04:00Z step=outsourcing_round objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/17> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/17/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/17/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/17/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/17/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e05] time=2026-01-02T00:05:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/18> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/18/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/18/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/18/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/18/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e06] time=2026-01-02T00:06:00Z step=blind_solve objects=book-syn-02 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/19> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/19/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/19/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/19/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/19/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e07] time=2026-01-02T00:07:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e02] time=2026-01-01T00:02:00Z step=sources objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/20> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/20/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/20/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/20/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/20/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e08] time=2026-01-02T00:08:00Z step=blind_solve objects=book-syn-02 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/21> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/21/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/21/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/21/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/21/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e09] time=2026-01-02T00:09:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/22> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/22/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/22/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/22/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/22/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e10] time=2026-01-02T00:10:00Z step=checks objects=book-syn-02 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/23> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/23/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/23/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/23/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/23/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e11] time=2026-01-02T00:11:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/24> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/24/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/24/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/24/position> a oa:TextPositionSelector ;
+    oa:end 95 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/24/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e12] time=2026-01-02T00:12:00Z step=checks objects=book-syn-02 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e03] time=2026-01-01T00:03:00Z step=prompts objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e04] time=2026-01-01T00:04:00Z step=outsourcing_round objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e05] time=2026-01-01T00:05:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e06] time=2026-01-01T00:06:00Z step=blind_solve objects=book-syn-01 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/7> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/7/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/7/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/7/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/7/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e07] time=2026-01-01T00:07:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/8> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/8/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/8/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/8/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/8/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e08] time=2026-01-01T00:08:00Z step=blind_solve objects=book-syn-01 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/9> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/9/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/9/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/9/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/9/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e09] time=2026-01-01T00:09:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e09] time=2026-01-01T00:09:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/10> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/10/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/10/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/10/position> a oa:TextPositionSelector ;
+    oa:end 82 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/10/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e08] time=2026-01-03T00:08:00Z step=checks objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e10] time=2026-01-01T00:10:00Z step=checks objects=book-syn-01 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e11] time=2026-01-01T00:11:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 95 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e12] time=2026-01-01T00:12:00Z step=checks objects=book-syn-01 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e09] time=2026-01-02T00:09:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e10] time=2026-01-02T00:10:00Z step=checks objects=book-syn-02 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/7> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/7/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/7/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/7/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/7/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e11] time=2026-01-02T00:11:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/8> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/8/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/8/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/8/position> a oa:TextPositionSelector ;
+    oa:end 95 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/8/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e12] time=2026-01-02T00:12:00Z step=checks objects=book-syn-02 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/9> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/9/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/9/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/9/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/9/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e07] time=2026-01-03T00:07:00Z step=build objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e05] time=2026-01-01T00:05:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/10> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/10/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/10/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/10/position> a oa:TextPositionSelector ;
+    oa:end 87 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/10/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e06] time=2026-01-03T00:06:00Z step=blind_solve objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e06] time=2026-01-01T00:06:00Z step=blind_solve objects=book-syn-01 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e07] time=2026-01-01T00:07:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e08] time=2026-01-01T00:08:00Z step=blind_solve objects=book-syn-01 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e05] time=2026-01-02T00:05:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e06] time=2026-01-02T00:06:00Z step=blind_solve objects=book-syn-02 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/7> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/7/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/7/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/7/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/7/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e07] time=2026-01-02T00:07:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/8> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/8/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/8/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/8/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/8/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e08] time=2026-01-02T00:08:00Z step=blind_solve objects=book-syn-02 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/9> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/9/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/9/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/9/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/9/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e05] time=2026-01-03T00:05:00Z step=editing objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e08] time=2026-01-01T00:08:00Z step=blind_solve objects=book-syn-01 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e09] time=2026-01-01T00:09:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 100 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e08] time=2026-01-02T00:08:00Z step=blind_solve objects=book-syn-02 attrs=status=passed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e09] time=2026-01-02T00:09:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 87 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e06] time=2026-01-03T00:06:00Z step=blind_solve objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e07] time=2026-01-03T00:07:00Z step=build objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e04] time=2026-01-01T00:04:00Z step=outsourcing_round objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e05] time=2026-01-01T00:05:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e04] time=2026-01-02T00:04:00Z step=outsourcing_round objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e05] time=2026-01-02T00:05:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e04] time=2026-01-03T00:04:00Z step=outsourcing_round objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e05> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e05> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e05] time=2026-01-03T00:05:00Z step=editing objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e01> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e01> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 80 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e01] time=2026-01-01T00:01:00Z step=plan objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e02] time=2026-01-01T00:02:00Z step=sources objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e01> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e01> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 80 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e01] time=2026-01-02T00:01:00Z step=plan objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e02] time=2026-01-02T00:02:00Z step=sources objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e01> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e01> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 80 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e01] time=2026-01-03T00:01:00Z step=plan objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e02] time=2026-01-03T00:02:00Z step=sources objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e03] time=2026-01-01T00:03:00Z step=prompts objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e04] time=2026-01-01T00:04:00Z step=outsourcing_round objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e03] time=2026-01-02T00:03:00Z step=prompts objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e04] time=2026-01-02T00:04:00Z step=outsourcing_round objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e03] time=2026-01-03T00:03:00Z step=prompts objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e04> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e04> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 93 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e04] time=2026-01-03T00:04:00Z step=outsourcing_round objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e02] time=2026-01-01T00:02:00Z step=sources objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e03] time=2026-01-01T00:03:00Z step=prompts objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e02] time=2026-01-02T00:02:00Z step=sources objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e03] time=2026-01-02T00:03:00Z step=prompts objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/5> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/5/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/5/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e02> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e02> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/5/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/5/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e02] time=2026-01-03T00:02:00Z step=sources objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/6> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/6/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/6/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-03-e03> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-03-e03> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/6/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/6/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-03-e03] time=2026-01-03T00:03:00Z step=prompts objects=book-syn-03 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e06] time=2026-01-01T00:06:00Z step=blind_solve objects=book-syn-01 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e07] time=2026-01-01T00:07:00Z step=editing objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 127 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e06] time=2026-01-02T00:06:00Z step=blind_solve objects=book-syn-02 attrs=error_code=answer_mismatch,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 83 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e07] time=2026-01-02T00:07:00Z step=editing objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/1> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/1/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/1/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/1/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/1/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e10] time=2026-01-01T00:10:00Z step=checks objects=book-syn-01 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/2> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/2/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/2/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/2/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/2/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-01-e11] time=2026-01-01T00:11:00Z step=build objects=book-syn-01 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/3> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/3/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/3/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/3/position> a oa:TextPositionSelector ;
+    oa:end 123 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/3/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e10] time=2026-01-02T00:10:00Z step=checks objects=book-syn-02 attrs=error_code=margin_violation,status=failed" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/4> a oa:SpecificResource,
+        eng:EvidenceSegment ;
+    oa:hasSelector <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/4/position>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/4/quote> ;
+    oa:hasSource <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    prov:wasQuotedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    eng:line "1"^^xsd:positiveInteger ;
+    eng:verificationStatus eng:verbatim .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/4/position> a oa:TextPositionSelector ;
+    oa:end 81 ;
+    oa:start 0 .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/4/quote> a oa:TextQuoteSelector ;
+    oa:exact "[book-syn-02-e11] time=2026-01-02T00:11:00Z step=build objects=book-syn-02 attrs=" .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/promotion/evaluation> a eng:Evaluation ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/promotion/gate> a eng:EvalGate ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10> ;
+    eng:usedEvaluation <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/promotion/evaluation> .
+
+<https://grounded-memory.org/process-miner/run#feedback/blind_solver_mismatch> a eng:Feedback ;
+    prov:generatedAtTime "2026-01-01T12:00:00Z"^^xsd:dateTime ;
+    miner:sourceKind "blind_solver_mismatch" ;
+    eng:applied true ;
+    eng:feedbackAbout <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> ;
+    eng:feedbackNote "A synthetic blind check did not reproduce the expected outcome." ;
+    eng:feedbackVerdict eng:contradict ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> ;
+    eng:trustLevel eng:reviewedData .
+
+<https://grounded-memory.org/process-miner/run#feedback/blind_solver_mismatch/retrieval> a eng:Retrieval ;
+    prov:startedAtTime "2026-01-01T12:00:00Z"^^xsd:dateTime ;
+    eng:retrievedEngram <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> .
+
+<https://grounded-memory.org/process-miner/run#feedback/blind_solver_mismatch/version> a eng:EngramVersion ;
+    prov:generatedAtTime "2026-01-01T12:00:00Z"^^xsd:dateTime ;
+    eng:content "Observed 2 occurrences of repeated error: blind_solve. Error codes: answer_mismatch." ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:versionOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> .
+
+<https://grounded-memory.org/process-miner/run#feedback/failed_check> a eng:Feedback ;
+    prov:generatedAtTime "2026-01-01T12:02:00Z"^^xsd:dateTime ;
+    miner:sourceKind "failed_check" ;
+    eng:applied true ;
+    eng:feedbackAbout <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> ;
+    eng:feedbackNote "A second synthetic check failed." ;
+    eng:feedbackVerdict eng:contradict ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> ;
+    eng:trustLevel eng:operatorData .
+
+<https://grounded-memory.org/process-miner/run#feedback/failed_check/retrieval> a eng:Retrieval ;
+    prov:startedAtTime "2026-01-01T12:02:00Z"^^xsd:dateTime ;
+    eng:retrievedEngram <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> .
+
+<https://grounded-memory.org/process-miner/run#feedback/failed_check/version> a eng:EngramVersion ;
+    prov:generatedAtTime "2026-01-01T12:02:00Z"^^xsd:dateTime ;
+    eng:content "Observed 2 occurrences of repeated error: blind_solve. Error codes: answer_mismatch." ;
+    eng:status eng:active ;
+    eng:strength 0.35 ;
+    eng:versionOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> .
+
+<https://grounded-memory.org/process-miner/run#feedback/reviewer_comment> a eng:Feedback ;
+    prov:generatedAtTime "2026-01-01T12:01:00Z"^^xsd:dateTime ;
+    miner:sourceKind "reviewer_comment" ;
+    eng:applied true ;
+    eng:feedbackAbout <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> ;
+    eng:feedbackNote "Specify when the procedure can proceed." ;
+    eng:feedbackVerdict eng:refine ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> ;
+    eng:trustLevel eng:reviewedData .
+
+<https://grounded-memory.org/process-miner/run#feedback/reviewer_comment/retrieval> a eng:Retrieval ;
+    prov:startedAtTime "2026-01-01T12:01:00Z"^^xsd:dateTime ;
+    eng:retrievedEngram <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> .
+
+<https://grounded-memory.org/process-miner/run#feedback/reviewer_comment/version> a eng:EngramVersion ;
+    prov:generatedAtTime "2026-01-01T12:01:00Z"^^xsd:dateTime ;
+    eng:content "Observed this sequence for 2 book objects: plan -> sources -> prompts -> outsourcing_round -> editing -> blind_solve -> editing -> blind_solve -> build -> checks -> build -> checks." ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:versionOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> ;
+    miner:candidateKind "error" ;
+    eng:content "Observed 2 occurrences of repeated error: checks. Error codes: margin_violation." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/evidence/2> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> ;
+    miner:candidateKind "error" ;
+    eng:content "Observed 2 occurrences of rework cycle: blind_solve -> editing -> blind_solve. Error codes: answer_mismatch." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    miner:candidateKind "error" ;
+    eng:content "Observed 2 occurrences of rework cycle: build -> checks -> build. Error codes: margin_violation." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    miner:candidateKind "error" ;
+    eng:content "Observed 2 occurrences of rework cycle: checks -> build -> checks. Error codes: margin_violation." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    miner:candidateKind "error" ;
+    eng:content "Observed 2 occurrences of rework cycle: editing -> blind_solve -> editing. Error codes: answer_mismatch." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e08> ;
+    miner:candidateKind "procedure" ;
+    eng:content "checks directly followed build in 5 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/10>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/6>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/7>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/8>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/evidence/9> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.75 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e06> ;
+    miner:candidateKind "procedure" ;
+    eng:content "blind_solve directly followed editing in 5 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/10>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/6>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/7>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/8>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/evidence/9> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.75 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e07> ;
+    miner:candidateKind "procedure" ;
+    eng:content "build directly followed blind_solve in 3 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.65 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e04>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e05> ;
+    miner:candidateKind "procedure" ;
+    eng:content "editing directly followed outsourcing_round in 3 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.65 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e01>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e01>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e01>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e02> ;
+    miner:candidateKind "procedure" ;
+    eng:content "sources directly followed plan in 3 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.65 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e03>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e04> ;
+    miner:candidateKind "procedure" ;
+    eng:content "outsourcing_round directly followed prompts in 3 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.65 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e02>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-03-e03> ;
+    miner:candidateKind "procedure" ;
+    eng:content "prompts directly followed sources in 3 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/evidence/6> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.65 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> ;
+    miner:candidateKind "procedure" ;
+    eng:content "editing directly followed blind_solve in 2 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/evidence/4> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> ;
+    miner:candidateKind "procedure" ;
+    eng:content "build directly followed checks in 2 object-trace transitions." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/evidence/4> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.60 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e01> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:01:00Z"^^xsd:dateTime ;
+    eng:activityType "plan" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e01] time=2026-01-03T00:01:00Z step=plan objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e08> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:08:00Z"^^xsd:dateTime ;
+    eng:activityType "checks" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e08] time=2026-01-03T00:08:00Z step=checks objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e01> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:01:00Z"^^xsd:dateTime ;
+    eng:activityType "plan" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e01] time=2026-01-01T00:01:00Z step=plan objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e01> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:01:00Z"^^xsd:dateTime ;
+    eng:activityType "plan" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e01] time=2026-01-02T00:01:00Z step=plan objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e02> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:02:00Z"^^xsd:dateTime ;
+    eng:activityType "sources" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e02] time=2026-01-03T00:02:00Z step=sources objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e03> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:03:00Z"^^xsd:dateTime ;
+    eng:activityType "prompts" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e03] time=2026-01-03T00:03:00Z step=prompts objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e04> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:04:00Z"^^xsd:dateTime ;
+    eng:activityType "outsourcing_round" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e04] time=2026-01-03T00:04:00Z step=outsourcing_round objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e05> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:05:00Z"^^xsd:dateTime ;
+    eng:activityType "editing" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e05] time=2026-01-03T00:05:00Z step=editing objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e06> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:06:00Z"^^xsd:dateTime ;
+    eng:activityType "blind_solve" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e06] time=2026-01-03T00:06:00Z step=blind_solve objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-03-e07> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-03T00:07:00Z"^^xsd:dateTime ;
+    eng:activityType "build" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-03-e07] time=2026-01-03T00:07:00Z step=build objects=book-syn-03 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e01>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e02>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e03>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e04>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e08>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-01-e12>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e01>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e02>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e03>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e04>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e05>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e07>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e08>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e09>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e10>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e11>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> ;
+    miner:candidateKind "procedure" ;
+    eng:content "Complete the procedure in order. Proceed only after the review check passes." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/10>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/11>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/12>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/13>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/14>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/15>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/16>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/17>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/18>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/19>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/2>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/20>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/21>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/22>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/23>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/24>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/3>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/4>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/5>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/6>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/7>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/8>,
+        <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/evidence/9> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-01/promotion/gate> ;
+    eng:status eng:active ;
+    eng:strength 0.55 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e02> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:02:00Z"^^xsd:dateTime ;
+    eng:activityType "sources" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e02] time=2026-01-01T00:02:00Z step=sources objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e03> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:03:00Z"^^xsd:dateTime ;
+    eng:activityType "prompts" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e03] time=2026-01-01T00:03:00Z step=prompts objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e04> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:04:00Z"^^xsd:dateTime ;
+    eng:activityType "outsourcing_round" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e04] time=2026-01-01T00:04:00Z step=outsourcing_round objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e12> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:12:00Z"^^xsd:dateTime ;
+    eng:activityType "checks" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e12] time=2026-01-01T00:12:00Z step=checks objects=book-syn-01 attrs=status=passed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e02> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:02:00Z"^^xsd:dateTime ;
+    eng:activityType "sources" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e02] time=2026-01-02T00:02:00Z step=sources objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e03> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:03:00Z"^^xsd:dateTime ;
+    eng:activityType "prompts" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e03] time=2026-01-02T00:03:00Z step=prompts objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e04> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:04:00Z"^^xsd:dateTime ;
+    eng:activityType "outsourcing_round" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e04] time=2026-01-02T00:04:00Z step=outsourcing_round objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e12> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:12:00Z"^^xsd:dateTime ;
+    eng:activityType "checks" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e12] time=2026-01-02T00:12:00Z step=checks objects=book-syn-02 attrs=status=passed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01> a eng:Engram ;
+    prov:wasDerivedFrom <https://grounded-memory.org/process-miner/run#event/book-syn-01-e06>,
+        <https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> ;
+    miner:candidateKind "error" ;
+    eng:content "Observed 2 occurrences of repeated error: blind_solve. Error codes: answer_mismatch." ;
+    eng:hasEvidenceSegment <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/1>,
+        <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/evidence/2> ;
+    eng:promotedBy <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-01/promotion/gate> ;
+    eng:status eng:archived ;
+    eng:strength 0.10 ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e05> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:05:00Z"^^xsd:dateTime ;
+    eng:activityType "editing" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e05] time=2026-01-01T00:05:00Z step=editing objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e08> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:08:00Z"^^xsd:dateTime ;
+    eng:activityType "blind_solve" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e08] time=2026-01-01T00:08:00Z step=blind_solve objects=book-syn-01 attrs=status=passed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e09> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:09:00Z"^^xsd:dateTime ;
+    eng:activityType "build" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e09] time=2026-01-01T00:09:00Z step=build objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e05> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:05:00Z"^^xsd:dateTime ;
+    eng:activityType "editing" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e05] time=2026-01-02T00:05:00Z step=editing objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e08> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:08:00Z"^^xsd:dateTime ;
+    eng:activityType "blind_solve" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e08] time=2026-01-02T00:08:00Z step=blind_solve objects=book-syn-02 attrs=status=passed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e09> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:09:00Z"^^xsd:dateTime ;
+    eng:activityType "build" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e09] time=2026-01-02T00:09:00Z step=build objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e07> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:07:00Z"^^xsd:dateTime ;
+    eng:activityType "editing" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e07] time=2026-01-01T00:07:00Z step=editing objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e11> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:11:00Z"^^xsd:dateTime ;
+    eng:activityType "build" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e11] time=2026-01-01T00:11:00Z step=build objects=book-syn-01 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e07> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:07:00Z"^^xsd:dateTime ;
+    eng:activityType "editing" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e07] time=2026-01-02T00:07:00Z step=editing objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e11> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:11:00Z"^^xsd:dateTime ;
+    eng:activityType "build" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e11] time=2026-01-02T00:11:00Z step=build objects=book-syn-02 attrs=" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e06> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:06:00Z"^^xsd:dateTime ;
+    eng:activityType "blind_solve" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e06] time=2026-01-01T00:06:00Z step=blind_solve objects=book-syn-01 attrs=error_code=answer_mismatch,status=failed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-01-e10> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-01T00:10:00Z"^^xsd:dateTime ;
+    eng:activityType "checks" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-01-e10] time=2026-01-01T00:10:00Z step=checks objects=book-syn-01 attrs=error_code=margin_violation,status=failed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e06> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:06:00Z"^^xsd:dateTime ;
+    eng:activityType "blind_solve" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e06] time=2026-01-02T00:06:00Z step=blind_solve objects=book-syn-02 attrs=error_code=answer_mismatch,status=failed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#event/book-syn-02-e10> a eng:RawEvent ;
+    prov:generatedAtTime "2026-01-02T00:10:00Z"^^xsd:dateTime ;
+    eng:activityType "checks" ;
+    eng:immutable true ;
+    eng:summary "[book-syn-02-e10] time=2026-01-02T00:10:00Z step=checks objects=book-syn-02 attrs=error_code=margin_violation,status=failed" ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> .
+
+<https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> a eng:Tenant .
+

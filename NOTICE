@@ -1,0 +1,14 @@
+grounded-memory/process-miner
+
+Uses Kairose-master/engram-ontology v0.2.0. The vendored RDF ontology and
+SHACL shapes are CC BY 4.0, not Apache-2.0. The RDF files are redistributed
+unmodified.
+
+Engram Ontology v0.2.0, Kairose-master and contributors
+https://github.com/Kairose-master/engram-ontology/tree/ce194ae3e7e54ce3f08b2e7f656baef480493624
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+See vendor/engram-ontology/LICENSE-CC-BY-4.0.txt.
+
+Process mining (directly-follows counts, trace variants, rework and repeated
+error detection) is implemented directly in Python without depending on pm4py
+(AGPL-3.0).

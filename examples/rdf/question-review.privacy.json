@@ -1,0 +1,11 @@
+{
+  "local_only": true,
+  "external_calls": 0,
+  "records_scanned": 24,
+  "fields_stripped": 0,
+  "paths_blocked": 0,
+  "violations": [],
+  "passed": true,
+  "timestamp": "2027-01-01T06:02:00.584360+00:00",
+  "checked_source": "question-review-synthetic.ocel.json"
+}

@@ -1,0 +1,27 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install '.[test]'
+      - run: python -m pytest
+      - name: Generate sample Turtle if no fixtures are checked in
+        run: |
+          if ! compgen -G 'examples/rdf/*.ttl' > /dev/null; then
+            python -m grounded_process_miner run-samples --out-dir examples/rdf
+          fi
+      - run: python -m grounded_process_miner verify examples/rdf/*.ttl
+      - run: python -m grounded_process_miner audit-privacy examples/logs/*.ocel.json

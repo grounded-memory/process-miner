@@ -1,0 +1,402 @@
+@prefix eng:   <https://kairose-master.github.io/engram-ontology/ns#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix oa:    <http://www.w3.org/ns/oa#> .
+
+<> a owl:Ontology ;
+    dcterms:title "SHACL shapes for the Engram Ontology"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.2.0" .
+
+# Raw events -----------------------------------------------------------
+# Immutability cannot be checked from a single RDF snapshot: SHACL sees one
+# state, not changes over time. The shape therefore requires an explicit
+# eng:immutable true marker, and the store must enforce append-only behaviour
+# (for example with triggers that reject UPDATE and DELETE on raw events).
+
+eng:RawEventShape a sh:NodeShape ;
+    sh:targetClass eng:RawEvent ;
+    sh:property [
+        sh:path eng:immutable ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:hasValue true ;
+        sh:message "A raw event must be marked eng:immutable true." ;
+    ] ;
+    sh:property [
+        sh:path eng:tenant ;
+        sh:minCount 1 ; sh:class eng:Tenant ;
+        sh:message "A raw event must belong to a tenant." ;
+    ] ;
+    sh:property [
+        sh:path prov:generatedAtTime ;
+        sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+    ] .
+
+# Engrams --------------------------------------------------------------
+
+eng:EngramShape a sh:NodeShape ;
+    sh:targetClass eng:Engram ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:class eng:RawEvent ;
+        sh:message "An engram must be derived from at least one raw event (provenance)." ;
+    ] ;
+    sh:property [
+        sh:path eng:strength ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ; sh:maxInclusive 1.0 ;
+        sh:message "Strength is required and must be a decimal between 0 and 1." ;
+    ] ;
+    sh:property [
+        sh:path eng:status ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( eng:candidate eng:active eng:archived ) ;
+        sh:message "Status must be eng:candidate, eng:active or eng:archived." ;
+    ] ;
+    sh:property [
+        sh:path eng:tenant ;
+        sh:minCount 1 ; sh:class eng:Tenant ;
+    ] ;
+    sh:property [ sh:path eng:lastRetrieved ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eng:reconsolidationWindowEnd ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path eng:promotedBy ; sh:class eng:EvalGate ] ;
+    sh:property [
+        sh:path eng:hasEvidenceSegment ; sh:class eng:EvidenceSegment ;
+        sh:node [ sh:not [ sh:property [ sh:path eng:verificationStatus ; sh:hasValue eng:notFound ] ] ] ;
+        sh:message "If an engram cites a segment, it must be an evidence segment not marked eng:notFound." ;
+    ] ;
+    sh:sparql [
+        sh:message "An engram must be derived from the source raw event of each segment it cites." ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#hasEvidenceSegment> ?value .
+                ?value (<http://www.w3.org/ns/oa#hasSource>|<http://www.w3.org/ns/prov#wasQuotedFrom>) ?event .
+                FILTER NOT EXISTS { $this <http://www.w3.org/ns/prov#wasDerivedFrom> ?event }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "An active engram must record the evaluation gate that promoted it (eng:promotedBy)." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#status>
+                      <https://kairose-master.github.io/engram-ontology/ns#active> .
+                FILTER NOT EXISTS {
+                    $this <https://kairose-master.github.io/engram-ontology/ns#promotedBy> ?gate .
+                }
+            }
+        """ ;
+    ] .
+
+eng:EngramVersionShape a sh:NodeShape ;
+    sh:targetClass eng:EngramVersion ;
+    sh:property [ sh:path eng:versionOf ; sh:minCount 1 ; sh:class eng:Engram ] .
+
+# Evidence grounding ---------------------------------------------------
+
+eng:EvidenceSegmentShape a sh:NodeShape ;
+    sh:targetClass eng:EvidenceSegment ;
+    sh:property [
+        sh:path [ sh:alternativePath ( oa:hasSource prov:wasQuotedFrom ) ] ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:RawEvent ;
+        sh:message "An evidence segment must identify exactly one raw event as its source." ;
+    ] ;
+    sh:property [
+        sh:path oa:hasSelector ;
+        sh:qualifiedValueShape [ sh:or ( [ sh:class oa:TextQuoteSelector ] [ sh:class oa:TextPositionSelector ] ) ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "An evidence segment must have at least one text quote or text position selector." ;
+    ] ;
+    sh:property [
+        sh:path oa:hasSelector ;
+        sh:or ( [ sh:not [ sh:class oa:TextQuoteSelector ] ] eng:EvidenceTextQuoteSelectorShape ) ;
+        sh:message "A text quote selector must have exactly one non-empty string (oa:exact)." ;
+    ] ;
+    sh:property [
+        sh:path oa:hasSelector ;
+        sh:or ( [ sh:not [ sh:class oa:TextPositionSelector ] ] eng:EvidenceTextPositionSelectorShape ) ;
+        sh:message "A text position selector must have one non-negative integer start and end, with start at or before end." ;
+    ] ;
+    sh:property [ sh:path eng:verificationStatus ; sh:maxCount 1 ;
+                  sh:in ( eng:verbatim eng:normalizedMatch eng:notFound eng:unchecked ) ] ;
+    sh:property [ sh:path eng:page ; sh:datatype xsd:positiveInteger ] ;
+    sh:property [ sh:path eng:line ; sh:datatype xsd:positiveInteger ] .
+
+eng:EvidenceTextQuoteSelectorShape a sh:NodeShape ;
+    sh:property [ sh:path oa:exact ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+                  sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ] .
+
+eng:EvidenceTextPositionSelectorShape a sh:NodeShape ;
+    sh:property [ sh:path oa:start ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:node eng:EvidenceOffsetShape ; sh:lessThanOrEquals oa:end ] ;
+    sh:property [ sh:path oa:end ; sh:minCount 1 ; sh:maxCount 1 ; sh:node eng:EvidenceOffsetShape ] .
+
+eng:EvidenceOffsetShape a sh:NodeShape ;
+    sh:minInclusive 0 ;
+    sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:nonNegativeInteger ]
+            [ sh:datatype xsd:positiveInteger ] [ sh:datatype xsd:nonPositiveInteger ]
+            [ sh:datatype xsd:long ] [ sh:datatype xsd:int ] [ sh:datatype xsd:short ] [ sh:datatype xsd:byte ]
+            [ sh:datatype xsd:unsignedLong ] [ sh:datatype xsd:unsignedInt ]
+            [ sh:datatype xsd:unsignedShort ] [ sh:datatype xsd:unsignedByte ] ) .
+
+eng:RejectedClaimShape a sh:NodeShape ;
+    sh:targetClass eng:RejectedClaim ;
+    sh:sparql [
+        sh:message "A rejected claim must not also be an engram." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a/<http://www.w3.org/2000/01/rdf-schema#subClassOf>*
+                    <https://kairose-master.github.io/engram-ontology/ns#Engram> .
+            }
+        """ ;
+    ] ;
+    sh:property [ sh:path eng:rejectionReason ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:RejectionReason ;
+                  sh:message "A rejected claim must have exactly one rejection reason." ] ;
+    sh:property [ sh:path eng:tenant ; sh:minCount 1 ; sh:class eng:Tenant ;
+                  sh:message "A rejected claim must belong to a tenant." ] ;
+    sh:property [ sh:path eng:citedSegment ; sh:class eng:EvidenceSegment ] ;
+    sh:or ( [ sh:property [ sh:path eng:content ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path eng:citedSegment ; sh:minCount 1 ] ] ) ;
+    sh:message "A rejected claim must have content or cite an evidence segment." .
+
+# Labels and bindings --------------------------------------------------
+
+eng:EventLabelShape a sh:NodeShape ;
+    sh:targetClass eng:EventLabel ;
+    sh:property [ sh:path eng:labelOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:RawEvent ] ;
+    sh:property [ sh:path eng:labeledWith ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path eng:inSchemeVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:ConceptSchemeVersion ] ;
+    sh:property [ sh:path eng:confidence ; sh:maxCount 1 ; sh:minInclusive 0.0 ; sh:maxInclusive 1.0 ] ;
+    sh:sparql [
+        sh:message "The concept of an event label must be in the label's scheme version (the unclassified concept is exempt)." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#labeledWith> ?c ;
+                      <https://kairose-master.github.io/engram-ontology/ns#inSchemeVersion> ?v .
+                FILTER NOT EXISTS { ?c <http://www.w3.org/2004/02/skos/core#inScheme> ?v }
+                FILTER NOT EXISTS { ?c a <https://kairose-master.github.io/engram-ontology/ns#UnclassifiedConcept> }
+            }
+        """ ;
+    ] .
+
+eng:ConceptBindingShape a sh:NodeShape ;
+    sh:targetClass eng:ConceptBinding ;
+    sh:property [ sh:path eng:bindingOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:Engram ] ;
+    sh:property [ sh:path eng:boundConcept ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path eng:inSchemeVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:ConceptSchemeVersion ] ;
+    sh:sparql [
+        sh:message "The concept of a binding must be in the binding's scheme version (the unclassified concept is exempt)." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#boundConcept> ?c ;
+                      <https://kairose-master.github.io/engram-ontology/ns#inSchemeVersion> ?v .
+                FILTER NOT EXISTS { ?c <http://www.w3.org/2004/02/skos/core#inScheme> ?v }
+                FILTER NOT EXISTS { ?c a <https://kairose-master.github.io/engram-ontology/ns#UnclassifiedConcept> }
+            }
+        """ ;
+    ] .
+
+# Scheme versions ------------------------------------------------------
+
+eng:ConceptSchemeVersionShape a sh:NodeShape ;
+    sh:targetClass eng:ConceptSchemeVersion ;
+    sh:property [ sh:path owl:versionInfo ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path prov:wasRevisionOf ; sh:maxCount 1 ; sh:class eng:ConceptSchemeVersion ] .
+
+eng:ConceptShape a sh:NodeShape ;
+    sh:targetClass eng:Concept ;
+    sh:or (
+        [ sh:class eng:UnclassifiedConcept ]
+        [ sh:property [ sh:path skos:inScheme ; sh:minCount 1 ; sh:class eng:ConceptSchemeVersion ] ]
+    ) ;
+    sh:message "A concept must belong to a concept scheme version (the unclassified concept is exempt)." ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] .
+
+# Mappings -------------------------------------------------------------
+
+eng:ConceptMappingShape a sh:NodeShape ;
+    sh:targetClass eng:ConceptMapping ;
+    sh:property [ sh:path eng:mappingSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path eng:sourceSchemeVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:ConceptSchemeVersion ] ;
+    sh:property [ sh:path eng:targetSchemeVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:ConceptSchemeVersion ] ;
+    sh:property [ sh:path eng:mappingKind ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( eng:same eng:renamed eng:splitInto eng:mergedInto eng:deprecated ) ] ;
+    sh:property [ sh:path eng:mappingTarget ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ;
+                  sh:message "A concept mapping must record its provenance (prov:wasAttributedTo)." ] ;
+    sh:sparql [
+        sh:message "A mapping that is not a deprecation must have a target concept." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a <https://kairose-master.github.io/engram-ontology/ns#ConceptMapping> .
+                FILTER NOT EXISTS { $this <https://kairose-master.github.io/engram-ontology/ns#mappingKind>
+                                          <https://kairose-master.github.io/engram-ontology/ns#deprecated> }
+                FILTER NOT EXISTS { $this <https://kairose-master.github.io/engram-ontology/ns#mappingTarget> ?t }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Every mapping must link two different scheme versions." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#sourceSchemeVersion> ?s ;
+                      <https://kairose-master.github.io/engram-ontology/ns#targetSchemeVersion> ?t .
+                FILTER (?s = ?t)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "The mapping source must be in the source scheme version." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#mappingSource> ?src ;
+                      <https://kairose-master.github.io/engram-ontology/ns#sourceSchemeVersion> ?sv .
+                FILTER NOT EXISTS { ?src <http://www.w3.org/2004/02/skos/core#inScheme> ?sv }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "The mapping target must be in the target scheme version." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#mappingTarget> ?tgt ;
+                      <https://kairose-master.github.io/engram-ontology/ns#targetSchemeVersion> ?tv .
+                FILTER NOT EXISTS { ?tgt <http://www.w3.org/2004/02/skos/core#inScheme> ?tv }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "The target scheme version must be a revision of the source scheme version." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#sourceSchemeVersion> ?sv ;
+                      <https://kairose-master.github.io/engram-ontology/ns#targetSchemeVersion> ?tv .
+                FILTER NOT EXISTS { ?tv <http://www.w3.org/ns/prov#wasRevisionOf> ?sv }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "A split mapping must be expressed as source skos:narrowMatch target; a merge mapping as source skos:broadMatch target; same or renamed as skos:exactMatch." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#mappingSource> ?src ;
+                      <https://kairose-master.github.io/engram-ontology/ns#mappingTarget> ?tgt ;
+                      <https://kairose-master.github.io/engram-ontology/ns#mappingKind> ?k .
+                FILTER (
+                  (?k = <https://kairose-master.github.io/engram-ontology/ns#splitInto> &&
+                     NOT EXISTS { ?src <http://www.w3.org/2004/02/skos/core#narrowMatch> ?tgt }) ||
+                  (?k = <https://kairose-master.github.io/engram-ontology/ns#mergedInto> &&
+                     NOT EXISTS { ?src <http://www.w3.org/2004/02/skos/core#broadMatch> ?tgt }) ||
+                  ((?k = <https://kairose-master.github.io/engram-ontology/ns#same> ||
+                    ?k = <https://kairose-master.github.io/engram-ontology/ns#renamed>) &&
+                     NOT EXISTS { ?src <http://www.w3.org/2004/02/skos/core#exactMatch> ?tgt })
+                )
+            }
+        """ ;
+    ] .
+
+# Lazy migration -------------------------------------------------------
+
+eng:LazyMigrationShape a sh:NodeShape ;
+    sh:targetClass eng:LazyMigration ;
+    sh:property [ sh:path eng:migrationTrigger ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eng:migrationOutcome ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eng:migratedBinding ; sh:minCount 1 ; sh:class eng:ConceptBinding ] ;
+    sh:property [ sh:path prov:startedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:sparql [
+        sh:message "If a migration names its trigger activity, that activity must be a retrieval when the trigger kind is retrieval." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#migrationTrigger>
+                      <https://kairose-master.github.io/engram-ontology/ns#triggerRetrieval> .
+                FILTER EXISTS { $this <https://kairose-master.github.io/engram-ontology/ns#triggeredBy> ?any }
+                FILTER NOT EXISTS {
+                    $this <https://kairose-master.github.io/engram-ontology/ns#triggeredBy> ?r .
+                    ?r a <https://kairose-master.github.io/engram-ontology/ns#Retrieval> .
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "A migration with outcome 'migrated' must produce a resulting binding that supersedes the migrated binding and must record the mapping used." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#migrationOutcome>
+                      <https://kairose-master.github.io/engram-ontology/ns#migrated> .
+                FILTER (
+                  NOT EXISTS { $this <https://kairose-master.github.io/engram-ontology/ns#usedMapping> ?m } ||
+                  NOT EXISTS {
+                    $this <https://kairose-master.github.io/engram-ontology/ns#resultingBinding> ?nb ;
+                          <https://kairose-master.github.io/engram-ontology/ns#migratedBinding> ?ob .
+                    ?nb <https://kairose-master.github.io/engram-ontology/ns#supersedes> ?ob .
+                  }
+                )
+            }
+        """ ;
+    ] .
+
+# Feedback and receipts ------------------------------------------------
+
+eng:FeedbackShape a sh:NodeShape ;
+    sh:targetClass eng:Feedback ;
+    sh:property [ sh:path eng:feedbackVerdict ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( eng:confirm eng:contradict eng:refine eng:retire eng:reactivate ) ] ;
+    sh:property [ sh:path eng:trustLevel ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Feedback must carry a trust level." ] ;
+    sh:property [ sh:path eng:applied ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path eng:tenant ; sh:minCount 1 ] ;
+    sh:sparql [
+        sh:message "Untrusted feedback must not be marked as applied." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#trustLevel>
+                      <https://kairose-master.github.io/engram-ontology/ns#untrustedData> ;
+                      <https://kairose-master.github.io/engram-ontology/ns#applied> true .
+            }
+        """ ;
+    ] .
+
+eng:ReceiptShape a sh:NodeShape ;
+    sh:targetClass eng:Receipt ;
+    sh:property [ sh:path eng:receiptFor ; sh:minCount 1 ] ;
+    sh:property [ sh:path eng:requestDigest ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eng:signatureAlgorithm ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path eng:signatureValue ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A receipt must be signed." ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ;
+                  sh:message "A receipt must name the service that issued it." ] .
+
+# Evaluation gate ------------------------------------------------------
+
+eng:EvaluationShape a sh:NodeShape ;
+    sh:targetClass eng:Evaluation ;
+    sh:property [ sh:path eng:evaluationOf ; sh:minCount 1 ; sh:class eng:Engram ] ;
+    sh:property [ sh:path eng:evaluationPassed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+
+eng:EvalGateShape a sh:NodeShape ;
+    sh:targetClass eng:EvalGate ;
+    sh:property [ sh:path eng:gateSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class eng:Engram ] ;
+    sh:property [ sh:path eng:gateDecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( eng:promoted eng:held ) ] ;
+    sh:sparql [
+        sh:message "An evaluation gate may promote only if it used an evaluation of the same engram that passed." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this <https://kairose-master.github.io/engram-ontology/ns#gateDecision>
+                      <https://kairose-master.github.io/engram-ontology/ns#promoted> ;
+                      <https://kairose-master.github.io/engram-ontology/ns#gateSubject> ?e .
+                FILTER NOT EXISTS {
+                    $this <https://kairose-master.github.io/engram-ontology/ns#usedEvaluation> ?ev .
+                    ?ev <https://kairose-master.github.io/engram-ontology/ns#evaluationOf> ?e ;
+                        <https://kairose-master.github.io/engram-ontology/ns#evaluationPassed> true .
+                }
+            }
+        """ ;
+    ] .
