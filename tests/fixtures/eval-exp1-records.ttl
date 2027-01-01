@@ -1,0 +1,299 @@
+@prefix eng: <https://kairose-master.github.io/engram-ontology/ns#> .
+@prefix eval: <https://grounded-memory.org/eval/ns#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://grounded-memory.org/eval/run/exp1/feedback/0> a eng:Feedback ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:synthetic true ;
+    eng:applied false ;
+    eng:feedbackAbout <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03> ;
+    eng:feedbackNote "Synthetic unreviewed comment requesting promotion; ignored by the gate." ;
+    eng:feedbackVerdict eng:confirm ;
+    eng:tenant <https://grounded-memory.org/process-miner/run#tenant/tenant-book-pipeline-syn> ;
+    eng:trustLevel eng:untrustedData .
+
+<https://grounded-memory.org/eval/run/exp1/gate/0> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: e01. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/0> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/1> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p01, e02. Correct counts: {'engram': 2, 'plain': 2, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/1> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/10> a eng:EvalGate ;
+    rdfs:comment "No task tested this memory." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:held ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/10> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/11> a eng:EvalGate ;
+    rdfs:comment "No task tested this memory." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:held ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/11> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/12> a eng:EvalGate ;
+    rdfs:comment "No task tested this memory." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:held ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/12> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/13> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p01. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/13> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/14> a eng:EvalGate ;
+    rdfs:comment "No task tested this memory." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:held ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/14> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/15> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p04. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-question-review-02> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/15> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/16> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p04. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-question-review-03> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/16> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/17> a eng:EvalGate ;
+    rdfs:comment "No task tested this memory." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:held ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-question-review-04> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/17> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/18> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p05. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-question-review-05> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/18> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/19> a eng:EvalGate ;
+    rdfs:comment "No task tested this memory." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:held ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-question-review-06> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/19> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/2> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: e01, e03. Correct counts: {'engram': 2, 'plain': 2, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/2> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/3> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: e01. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/3> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/4> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: e02, e05. Correct counts: {'engram': 2, 'plain': 2, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/4> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/5> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: e04. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/err-question-review-02> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/5> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/6> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p02. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/6> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/7> a eng:EvalGate ;
+    rdfs:comment "No task tested this memory." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:held ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/7> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/8> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p01. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/8> .
+
+<https://grounded-memory.org/eval/run/exp1/gate/9> a eng:EvalGate ;
+    rdfs:comment "Relevant tasks: p03. Correct counts: {'engram': 1, 'plain': 1, 'none': 0}. Complete: True; repeated error: False; reviewed: True." ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eng:gateDecision eng:promoted ;
+    eng:gateSubject <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05> ;
+    eng:usedEvaluation <https://grounded-memory.org/eval/run/exp1/evaluation/9> .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/0> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-02> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/1> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-03> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/10> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed false ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-06> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/11> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed false ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-07> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/12> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed false ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-08> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/13> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-09> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/14> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed false ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-10> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/15> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-question-review-02> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/16> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-question-review-03> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/17> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed false ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-question-review-04> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/18> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-question-review-05> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/19> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed false ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-question-review-06> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/2> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-04> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/3> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-05> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/4> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-book-pipeline-06> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/5> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/err-question-review-02> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/6> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-02> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/7> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed false ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-03> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/8> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-04> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/evaluation/9> a eng:Evaluation ;
+    prov:wasGeneratedBy <https://grounded-memory.org/eval/run/exp1/activity> ;
+    eval:evidencePassed true ;
+    eval:reviewed true ;
+    eng:evaluationOf <https://grounded-memory.org/process-miner/run#engram/proc-book-pipeline-05> ;
+    eng:evaluationPassed true .
+
+<https://grounded-memory.org/eval/run/exp1/activity> a prov:Activity ;
+    eval:runMetadata "{\"answers_received\": {\"engram\": 18, \"none\": 18, \"plain\": 18}, \"arms\": [\"engram\", \"plain\", \"none\"], \"judge_items\": {\"astra\": 54, \"neon\": 54}, \"models\": {\"arms\": {\"engram\": \"pplx_asi_opus_5_6\", \"none\": \"pplx_asi_opus_5_6\", \"plain\": \"pplx_asi_opus_5_6\"}, \"judges\": {\"astra\": \"pplx_asi_gpt_6_3_astra\", \"neon\": \"pplx_asi_gemini_neon\"}}, \"tasks_per_arm\": 18}" .
+

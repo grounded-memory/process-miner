@@ -63,6 +63,25 @@ python -m grounded_process_miner verify examples/rdf/*.ttl
 python -m grounded_process_miner audit-privacy examples/logs/*.ocel.json
 ```
 
+## Apply evaluation gates
+
+```bash
+python -m grounded_process_miner apply-gates \
+  --memory examples/rdf/book-pipeline.ttl \
+  --memory examples/rdf/question-review.ttl \
+  --records tests/fixtures/eval-exp1-records.ttl \
+  --timestamp 2027-01-01T17:56:23+09:00 \
+  --out .pytest_cache/gate-loop-demo/applied.ttl
+```
+
+Dry-run is the default: read the JSON diff on stdout or save it with `--report <json>`. Add `--apply` to write Turtle after SHACL and the existing `verify` checks pass. Neither mode overwrites the inputs. The exp1 fixture has no RDF activity timestamps, so this example supplies an explicit timestamp. Without an override, the loop uses the evaluation's generated/end time or an associated activity time from the records. A gate that would apply without an unambiguous time requires `--timestamp`.
+
+- Trust requires exactly one used evaluation of the same engram with `eval:reviewed true`. Unreviewed or mismatched gates never update memory.
+- A trusted `eng:promoted` gate with `eng:evaluationPassed true` activates a candidate and adds its `eng:promotedBy` link without removing existing links. It reinforces an active engram by `0.10` up to `1.00`, and never reactivates an archived engram. A promotion without a passing result is not applied.
+- A trusted `eng:held` gate with an explicit `eng:evaluationPassed false` retires the engram to `eng:archived` and caps its strength at `0.10`. Untested, unreviewed, and other held gates make no change.
+- Untrusted feedback is copied with `eng:applied false`. Other feedback is copied but not applied by this command.
+- Each applied gate preserves the old content, status, and strength in a version and links its reconsolidation to both the gate and the evaluation. Gate-derived activity IDs make reruns with the same records idempotent. Gates run in URI order; merging memory files preserves all engram URIs and gives conflicting legacy feedback histories in later files distinct `/merge/<input-number>` URIs so their versions remain verifiable. Anonymous record resources get stable, document-scoped identifiers so they do not duplicate on reruns.
+
 ## Sample verification results
 
 - **`examples/rdf/book-pipeline.ttl`**: 16 procedural memories, 16/16 with verified evidence segments (110 segments, 0 mismatches), 3 applied feedback events with 3 preserved `eng:EngramVersion` snapshots, 1 untrusted feedback kept `eng:applied false`, SHACL `Conforms: True`.

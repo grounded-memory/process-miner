@@ -11,6 +11,7 @@ from rdflib import Namespace
 from rdflib.exceptions import ParserError
 
 from .feedback import apply_feedback_batch, load_feedback_json
+from .gate_loop import apply_gates, load_turtle
 from .miner import mine_ocel_log
 from .ocel import load_ocel_json, validate_ocel_log
 from .privacy import audit_ocel_log, sanitize_record
@@ -98,6 +99,33 @@ def _verify(paths: list[Path]) -> int:
     return 0 if conforms else 1
 
 
+def _same_path(left: Path, right: Path) -> bool:
+    return left.resolve() == right.resolve() or (left.exists() and right.exists() and left.samefile(right))
+
+
+def _apply_gates_command(args: argparse.Namespace) -> int:
+    memory = [_local_input(path) for path in args.memory]
+    records = _local_input(args.records)
+    if args.report is not None and _same_path(args.report, args.out):
+        raise ValueError("--report and --out must be different files")
+    destinations = [args.out] if args.apply else []
+    if args.report is not None:
+        destinations.append(args.report)
+    if any(_same_path(dest, source) for dest in destinations for source in (*memory, records)):
+        raise ValueError("Outputs must not overwrite input files")
+
+    graph, report = apply_gates(load_turtle(memory), load_turtle([records]),
+                                timestamp=args.timestamp, dry_run=not args.apply)
+    _json_output(report, args.report)
+    if not report["conforms"]:
+        print("Gate-loop validation failed; RDF was not written.", file=sys.stderr)
+        return 1
+    if args.apply:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        graph.serialize(destination=str(args.out), format="turtle")
+    return 0
+
+
 def _audit(paths: list[Path], out: Path | None) -> int:
     reports = []
     for path in paths:
@@ -149,6 +177,13 @@ def main(argv: list[str] | None = None) -> int:
     audit.add_argument("--out", type=Path)
     samples = commands.add_parser("run-samples", help="Mine and verify both synthetic logs with feedback")
     samples.add_argument("--out-dir", type=Path, required=True)
+    gates = commands.add_parser("apply-gates", help="Preview or apply reviewed evaluation gates")
+    gates.add_argument("--memory", action="append", type=Path, required=True)
+    gates.add_argument("--records", type=Path, required=True)
+    gates.add_argument("--out", type=Path, required=True)
+    gates.add_argument("--apply", action="store_true", help="Write validated Turtle (default: dry-run)")
+    gates.add_argument("--report", type=Path, help="Write the JSON report here instead of stdout")
+    gates.add_argument("--timestamp", help="Override the record activity time with an ISO date-time")
 
     args = parser.parse_args(argv)
     try:
@@ -156,6 +191,8 @@ def main(argv: list[str] | None = None) -> int:
             return _mine(args.ocel_json, args.out, args.audit_out, args.feedback, args.promote_candidates)
         if args.command == "verify":
             return _verify(args.ttl_files)
+        if args.command == "apply-gates":
+            return _apply_gates_command(args)
         if args.command == "audit-privacy":
             return _audit(args.ocel_json_files, args.out)
         return _run_samples(args.out_dir)

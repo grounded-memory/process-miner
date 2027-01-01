@@ -53,6 +53,30 @@ def load_feedback_json(path: str | Path) -> list[FeedbackEvent]:
     return [FeedbackEvent(**record) for record in records]
 
 
+def _record_reconsolidation(
+    graph: Graph, *, engram: URIRef, version: URIRef, retrieval: URIRef,
+    recon: URIRef, timestamp: Literal, sources: tuple[URIRef, ...],
+) -> None:
+    for triple in (
+        (retrieval, RDF.type, ENG.Retrieval),
+        (retrieval, ENG.retrievedEngram, engram),
+        (retrieval, PROV.startedAtTime, timestamp),
+        (version, RDF.type, ENG.EngramVersion),
+        (version, ENG.versionOf, engram),
+        (version, PROV.generatedAtTime, timestamp),
+        (recon, RDF.type, ENG.Reconsolidation),
+        (recon, ENG.reconsolidatedEngram, engram),
+        (recon, ENG.triggeredBy, retrieval),
+        (recon, PROV.generated, version),
+        (recon, PROV.startedAtTime, timestamp),
+    ):
+        graph.add(triple)
+    for predicate in (ENG.content, ENG.strength, ENG.status):
+        graph.add((version, predicate, graph.value(engram, predicate, any=False)))
+    for source in sources:
+        graph.add((recon, PROV.used, source))
+
+
 def apply_feedback(
     graph: Graph,
     feedback: FeedbackEvent,
@@ -102,24 +126,10 @@ def apply_feedback(
         retrieval = base_ns[f"feedback/{key}/retrieval"]
         version = base_ns[f"feedback/{key}/version"]
         recon = base_ns[f"feedback/{key}/reconsolidation"]
-        for triple in (
-            (retrieval, RDF.type, ENG.Retrieval),
-            (retrieval, ENG.retrievedEngram, engram_uri),
-            (retrieval, PROV.startedAtTime, timestamp),
-            (version, RDF.type, ENG.EngramVersion),
-            (version, ENG.versionOf, engram_uri),
-            (version, ENG.content, content),
-            (version, ENG.strength, strength),
-            (version, ENG.status, status),
-            (version, PROV.generatedAtTime, timestamp),
-            (recon, RDF.type, ENG.Reconsolidation),
-            (recon, ENG.reconsolidatedEngram, engram_uri),
-            (recon, ENG.triggeredBy, retrieval),
-            (recon, PROV.used, feedback_uri),
-            (recon, PROV.generated, version),
-            (recon, PROV.startedAtTime, timestamp),
-        ):
-            graph.add(triple)
+        _record_reconsolidation(
+            graph, engram=engram_uri, version=version, retrieval=retrieval,
+            recon=recon, timestamp=timestamp, sources=(feedback_uri,),
+        )
         graph.set((engram_uri, ENG.strength, Literal(new_strength, datatype=XSD.decimal)))
         graph.set((engram_uri, ENG.status, new_status))
         graph.set((engram_uri, ENG.content, new_content))
